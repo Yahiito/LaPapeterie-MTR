@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/Yahiito/LaPapeterie-MTR/issues"
+
+[[mods]]
+modId="lapapeterie_mtr"
+version="${mod_version}"
+displayName="La Papeterie - MTR"
+authors="Yahiito"
+credits="Addon pour Minecraft Transit Railway (Jonathan Ho et contributeurs). Mod non affilie a l'equipe MTR."
+description='''Addon pour Minecraft Transit Railway : voies droites a pente exacte (3:1, 4:1, 5:1...), outils d'edition des rails et plus.'''
+
+[[dependencies.lapapeterie_mtr]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lapapeterie_mtr]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lapapeterie_mtr]]
+modId="mtr"
+mandatory=true
+versionRange="[4.0.5,)"
+ordering="AFTER"
+side="BOTH"

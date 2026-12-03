@@ -1,0 +1,21 @@
+{
+  "itemGroup.lapapeterie_mtr": "La Papeterie - MTR",
+  "item.lapapeterie_mtr.regle_de_voie": "Règle de voie",
+  "lapapeterie_mtr.regle_de_voie.help1": "Clic droit sur un nœud MTR : départ",
+  "lapapeterie_mtr.regle_de_voie.help2": "Clic droit sur un nœud ou un bloc : voie droite à la pente exacte",
+  "lapapeterie_mtr.regle_de_voie.help3": "Accroupi + molette : rapport de pente (libre, 1:1 … 20:1)",
+  "lapapeterie_mtr.regle_de_voie.help4": "Accroupi + clic droit dans le vide : vitesse / annuler",
+  "lapapeterie_mtr.ratio": "Pente : %s",
+  "lapapeterie_mtr.ratio.free": "libre (vers le bloc visé)",
+  "lapapeterie_mtr.ratio.value": "%s blocs pour 1 sur le côté (%s°)",
+  "lapapeterie_mtr.speed": "Vitesse max : %s km/h",
+  "lapapeterie_mtr.need_node": "Vise d'abord un nœud de rail MTR",
+  "lapapeterie_mtr.start_selected": "Départ choisi — pente %s",
+  "lapapeterie_mtr.start_lost": "Le nœud de départ n'existe plus",
+  "lapapeterie_mtr.cancelled": "Sélection annulée",
+  "lapapeterie_mtr.blocked": "Emplacement occupé en %s %s %s",
+  "lapapeterie_mtr.no_node_item": "Il te faut un nœud de rail dans l'inventaire",
+  "lapapeterie_mtr.mode_mismatch": "Les deux nœuds ne sont pas du même type",
+  "lapapeterie_mtr.invalid": "Rail impossible entre ces deux nœuds",
+  "lapapeterie_mtr.connected": "Voie droite posée : %s — %s km/h"
+}

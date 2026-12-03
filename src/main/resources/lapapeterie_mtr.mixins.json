@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.lapapeterie.mtr.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "lapapeterie_mtr.refmap.json",
+  "mixins": [
+    "RailMathMixin",
+    "RailMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
