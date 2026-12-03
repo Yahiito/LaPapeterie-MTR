@@ -30,6 +30,7 @@
 
 - **Règle de voie** : pose des rails MTR **parfaitement droits** entre deux nœuds, quel que soit le décalage. Par exemple « 5 blocs en avant pour 1 sur le côté » donne une vraie ligne droite, et pas une courbe en S.
 - **Rapport de pente au choix** : libre, puis de 1:1 à 20:1. Le nœud d'arrivée est posé automatiquement au bon endroit.
+- **Rails rapides** : vitesse max réglable jusqu’à **1000 km/h** (MTR s’arrête à 300 km/h avec le rail diamant).
 - **Enchaînement** : le nœud d'arrivée devient le départ suivant, ce qui permet de tracer une ligne entière d'un seul geste.
 - Les rails droits restent des rails MTR normaux : signaux, styles de rail, quais, voies de garage, vitesse.
 
@@ -50,7 +51,8 @@ Récupérer la **Règle de voie** dans l'onglet créatif *La Papeterie - MTR*.
 | Clic droit sur un autre nœud | Rail droit entre les deux nœuds |
 | Clic droit sur un bloc | Pose un nœud à l'endroit qui respecte la pente choisie, puis le relie |
 | Accroupi + molette | Rapport de pente : libre, 1:1 … 20:1 |
-| Accroupi + clic droit dans le vide | Change la vitesse max (20 → 300 km/h) ou annule la sélection |
+| Ctrl + molette | Vitesse max : 20 → 1000 km/h |
+| Accroupi + clic droit dans le vide | Vitesse suivante, ou annule la sélection en cours |
 
 En survie, chaque nœud posé par la règle consomme un nœud de rail de l'inventaire.
 

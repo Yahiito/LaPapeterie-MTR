@@ -30,14 +30,15 @@ public final class Network {
                 .add();
     }
 
-    /** Accroupi + molette avec la regle de voie en main : change le rapport de pente. */
-    public record ScrollPacket(int delta) {
+    /** Accroupi + molette : rapport de pente ; Ctrl + molette : vitesse max. */
+    public record ScrollPacket(int delta, boolean speed) {
         ScrollPacket(FriendlyByteBuf buf) {
-            this(buf.readByte());
+            this(buf.readByte(), buf.readBoolean());
         }
 
         void encode(FriendlyByteBuf buf) {
             buf.writeByte(delta);
+            buf.writeBoolean(speed);
         }
 
         void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -45,7 +46,11 @@ public final class Network {
             if (player != null) {
                 ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
                 if (stack.getItem() instanceof RegleDeVoieItem) {
-                    RegleDeVoieItem.scrollRatio(player, stack, delta);
+                    if (speed) {
+                        RegleDeVoieItem.scrollSpeed(player, stack, delta);
+                    } else {
+                        RegleDeVoieItem.scrollRatio(player, stack, delta);
+                    }
                 }
             }
             ctx.get().setPacketHandled(true);

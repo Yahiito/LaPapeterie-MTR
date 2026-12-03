@@ -20,9 +20,10 @@ public final class ClientEvents {
     public static void onScroll(InputEvent.MouseScrollingEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player != null && mc.screen == null && player.isShiftKeyDown()
+        boolean ctrl = net.minecraft.client.gui.screens.Screen.hasControlDown();
+        if (player != null && mc.screen == null && (player.isShiftKeyDown() || ctrl)
                 && player.getMainHandItem().getItem() instanceof RegleDeVoieItem && event.getScrollDelta() != 0) {
-            Network.CHANNEL.sendToServer(new Network.ScrollPacket(event.getScrollDelta() > 0 ? 1 : -1));
+            Network.CHANNEL.sendToServer(new Network.ScrollPacket(event.getScrollDelta() > 0 ? 1 : -1, ctrl));
             event.setCanceled(true);
         }
     }

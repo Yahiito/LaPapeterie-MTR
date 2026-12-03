@@ -46,7 +46,7 @@ public class RegleDeVoieItem extends Item {
     private static final String TAG_RATIO = "ratio";
     private static final String TAG_SPEED = "speed";
     private static final int MAX_RATIO = 20;
-    private static final int[] SPEEDS = {20, 40, 60, 80, 100, 120, 140, 160, 200, 250, 300};
+    private static final int[] SPEEDS = {20, 40, 60, 80, 100, 120, 140, 160, 200, 250, 300, 350, 400, 450, 500, 600, 800, 1000};
     private static final int DEFAULT_SPEED = 160;
 
     public RegleDeVoieItem(Properties properties) {
@@ -67,6 +67,19 @@ public class RegleDeVoieItem extends Item {
         return ratio <= 0
                 ? Component.translatable("lapapeterie_mtr.ratio.free")
                 : Component.translatable("lapapeterie_mtr.ratio.value", ratio, String.format("%.1f", Math.toDegrees(Math.atan2(1, ratio))));
+    }
+
+    public static void scrollSpeed(ServerPlayer player, ItemStack stack, int delta) {
+        int current = getSpeed(stack);
+        int index = 0;
+        for (int i = 0; i < SPEEDS.length; i++) {
+            if (SPEEDS[i] <= current) {
+                index = i;
+            }
+        }
+        int next = SPEEDS[Mth.clamp(index + delta, 0, SPEEDS.length - 1)];
+        stack.getOrCreateTag().putInt(TAG_SPEED, next);
+        player.displayClientMessage(Component.translatable("lapapeterie_mtr.speed", next).withStyle(ChatFormatting.GOLD), true);
     }
 
     public static void scrollRatio(ServerPlayer player, ItemStack stack, int delta) {
@@ -90,10 +103,11 @@ public class RegleDeVoieItem extends Item {
                 player.displayClientMessage(Component.translatable("lapapeterie_mtr.cancelled").withStyle(ChatFormatting.GRAY), true);
             } else {
                 int current = getSpeed(stack);
+                int step = 1;
                 int next = SPEEDS[0];
                 for (int i = 0; i < SPEEDS.length; i++) {
                     if (SPEEDS[i] == current) {
-                        next = SPEEDS[(i + 1) % SPEEDS.length];
+                        next = SPEEDS[(i + step + SPEEDS.length) % SPEEDS.length];
                     }
                 }
                 tag.putInt(TAG_SPEED, next);
