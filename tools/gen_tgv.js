@@ -63,23 +63,23 @@ const W = 20;          // demi-largeur de caisse
 const ROOF = 38;       // hauteur du toit
 // Caisse commune (remorque ou partie arriere de la motrice) entre zA et zB.
 function body(m, zA, zB, withWindows) {
-  m.pair('body', 'skirt', W - 1, W - 0.5, -6, 2, zA, zB, 'skirt');
-  m.pair('body', 'wall_low', W - 0.5, W, 2, 12, zA, zB, 'body');
+  m.pair('body', 'skirt', W - 2, W - 1, -6, 2, zA, zB, 'skirt');
+  m.pair('body', 'wall_low', W - 1, W, 2, 12, zA, zB, 'body');
   m.pair('body', 'stripe', W, W + 1, 8, 10, zA, zB, 'accent1');
   m.pair('body', 'stripe2', W, W + 1, 10, 11, zA, zB, 'accent2');
   if (withWindows) {
-    m.pair('body', 'window_band', W - 0.5, W, 12, 24, zA, zB, 'window');
+    m.pair('body', 'window_band', W - 1, W, 12, 24, zA, zB, 'window');
   } else {
-    m.pair('body', 'wall_mid', W - 0.5, W, 12, 24, zA, zB, 'body');
+    m.pair('body', 'wall_mid', W - 1, W, 12, 24, zA, zB, 'body');
   }
-  m.pair('body', 'wall_high', W - 0.5, W, 24, 31, zA, zB, 'body');
+  m.pair('body', 'wall_high', W - 1, W, 24, 31, zA, zB, 'body');
   // Toit : pans inclines + dessus
-  m.pair('body', 'roof_side', W - 0.5, W, 31, 36, zA, zB, 'roof', {
+  m.pair('body', 'roof_side', W - 1, W, 31, 36, zA, zB, 'roof', {
     left: { rotation: [0, 0, -35], origin: [-W, 31, 0] }, right: { rotation: [0, 0, 35], origin: [W, 31, 0] } });
-  m.cube('body', 'roof_top', [-W + 3, ROOF - 0.5, zA], [W - 3, ROOF, zB], 'roof');
+  m.cube('body', 'roof_top', [-W + 3, ROOF - 1, zA], [W - 3, ROOF, zB], 'roof');
   // Interieur : plafond et parois claires
-  m.cube('interior', 'ceiling', [-W + 1, ROOF - 3, zA], [W - 1, ROOF - 2.5, zB], 'interior');
-  m.pair('interior', 'wall_in', W - 1.2, W - 0.6, 0, 31, zA, zB, 'interior');
+  m.cube('interior', 'ceiling', [-W + 2, ROOF - 3, zA], [W - 2, ROOF - 2, zB], 'interior');
+  m.pair('interior', 'wall_in', W - 2, W - 1, 0, 31, zA, zB, 'interior');
 }
 
 // ---------------------------------------------------------------- remorque (20 blocs)
@@ -90,14 +90,14 @@ function trailer() {
   // Plateformes d'acces aux extremites (portes)
   for (const s of [-1, 1]) {
     const z0 = s < 0 ? -L : L - 12, z1 = s < 0 ? -L + 12 : L;
-    m.pair('body', 'skirt_end' + s, W - 1, W - 0.5, -6, 2, z0, z1, 'skirt');
-    m.pair('door', 'door' + s, W - 0.5, W, 0, 30, z0 + 2, z1 - 2, 'door');
-    m.pair('body', 'door_frame_a' + s, W - 0.5, W, 0, 31, z0, z0 + 2, 'body');
-    m.pair('body', 'door_frame_b' + s, W - 0.5, W, 0, 31, z1 - 2, z1, 'body');
-    m.pair('body', 'door_top' + s, W - 0.5, W, 30, 31, z0, z1, 'body');
-    m.pair('body', 'roof_side_end' + s, W - 0.5, W, 31, 36, z0, z1, 'roof', {
+    m.pair('body', 'skirt_end' + s, W - 2, W - 1, -6, 2, z0, z1, 'skirt');
+    m.pair('door', 'door' + s, W - 1, W, 0, 30, z0 + 2, z1 - 2, 'door');
+    m.pair('body', 'door_frame_a' + s, W - 1, W, 0, 31, z0, z0 + 2, 'body');
+    m.pair('body', 'door_frame_b' + s, W - 1, W, 0, 31, z1 - 2, z1, 'body');
+    m.pair('body', 'door_top' + s, W - 1, W, 30, 31, z0, z1, 'body');
+    m.pair('body', 'roof_side_end' + s, W - 1, W, 31, 36, z0, z1, 'roof', {
       left: { rotation: [0, 0, -35], origin: [-W, 31, 0] }, right: { rotation: [0, 0, 35], origin: [W, 31, 0] } });
-    m.cube('body', 'roof_top_end' + s, [-W + 3, ROOF - 0.5, z0], [W - 3, ROOF, z1], 'roof');
+    m.cube('body', 'roof_top_end' + s, [-W + 3, ROOF - 1, z0], [W - 3, ROOF, z1], 'roof');
     m.pair('doorway', 'doorway' + s, W - 2, W, 0, 0.1, z0 + 2, z1 - 2, 'floor');
     // Soufflet d'intercirculation
     const ze = s < 0 ? -L : L;
@@ -105,6 +105,7 @@ function trailer() {
   }
   // Plancher
   m.cube('floor', 'floor', [-W + 1, -0.1, -L], [W - 1, 0, L], 'floor');
+  m.cube('interior', 'floor_visible', [-W + 1, -1, -L], [W - 1, 0, L], 'floor');
   // Sieges : rangees de 2+2 tous les 20 px
   for (let z = -L + 22; z <= L - 22; z += 20) {
     for (const x of [-15, -8, 8, 15]) {
@@ -146,6 +147,7 @@ function powerCar() {
   m.cube('head', 'coupler', [-3, -6, -L - 3], [3, -2, -L], 'black');
   // Interieur de cabine
   m.cube('floor', 'floor', [-W + 1, -0.1, -L + NOSE - 20], [W - 1, 0, L], 'floor');
+  m.cube('interior', 'floor_visible', [-W + 1, -1, -L + NOSE - 20], [W - 1, 0, L], 'floor');
   m.cube('seat', 'driver_seat', [-4, 0, -L + NOSE - 12], [4, 8, -L + NOSE - 6], 'seat');
   m.cube('end', 'end_wall', [-W, 0, L - 0.5], [W, 34, L + 0.5], 'end');
   return m;
