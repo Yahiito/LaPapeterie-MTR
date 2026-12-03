@@ -2,7 +2,7 @@
 
 # 🚆 La Papeterie - MTR
 
-**Addon pour Minecraft Transit Railway : des voies parfaitement droites à la pente exacte (3:1, 4:1, 5:1…), au lieu des seules 16 directions de MTR.**
+**Addon pour Minecraft Transit Railway : des rails « tout droit » parfaits réglables au Pinceau, et des connecteurs de rail plus rapides que le diamant (jusqu’à 1000 km/h).**
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
@@ -28,13 +28,11 @@
 
 ## ✨ Fonctionnalités
 
-- **Règle de voie** : pose des rails MTR **parfaitement droits** entre deux nœuds, quel que soit le décalage. Par exemple « 5 blocs en avant pour 1 sur le côté » donne une vraie ligne droite, et pas une courbe en S.
-- **Rapport de pente au choix** : libre, puis de 1:1 à 20:1. Le nœud d'arrivée est posé automatiquement au bon endroit.
-- **Rails rapides** : vitesse max réglable jusqu’à **1000 km/h** (MTR s’arrête à 300 km/h avec le rail diamant).
-- **Enchaînement** : le nœud d'arrivée devient le départ suivant, ce qui permet de tracer une ligne entière d'un seul geste.
-- Les rails droits restent des rails MTR normaux : signaux, styles de rail, quais, voies de garage, vitesse.
+- **Tout droit** : dans le menu du **Pinceau** de MTR (clic sur un rail), un bouton *Tout droit : Oui / Non*. Le rail devient une ligne parfaitement droite entre ses deux nœuds, même avec un décalage qui ne tombe pas sur les 16 directions de MTR (5 blocs pour 1 sur le côté, 3 pour 1…).
+- **Raccord automatique** : si un autre rail est collé à un bout, le rail « tout droit » part dans son prolongement puis rejoint la ligne en douceur, sans angle. Le raccord se recalcule tout seul quand on ajoute ou retire un rail voisin.
+- **Rails rapides** : connecteurs de rail à **350, 400, 500, 600, 800 et 1000 km/h**, en version normale et à sens unique (MTR s’arrête à 300 km/h avec le rail diamant).
 
-*À venir : outil d'édition des rails, nouveaux styles de voie, rames, blocs de gare.*
+*À venir : nouveaux styles de voie, rames, blocs de gare.*
 
 ## 📦 Installation
 
@@ -43,30 +41,23 @@
 
 ## 🎮 Prise en main
 
-Récupérer la **Règle de voie** dans l'onglet créatif *La Papeterie - MTR*.
+**Rendre un rail tout droit**
+1. Prendre le **Pinceau** de MTR et cliquer sur un rail.
+2. Dans le menu, cliquer sur **Tout droit : Non** → le bouton passe à *Oui* et le rail est redressé.
+3. Recliquer pour revenir à la courbe normale de MTR.
 
-| Action | Effet |
-|---|---|
-| Clic droit sur un nœud MTR | Choisit le nœud de départ |
-| Clic droit sur un autre nœud | Rail droit entre les deux nœuds |
-| Clic droit sur un bloc | Pose un nœud à l'endroit qui respecte la pente choisie, puis le relie |
-| Accroupi + molette | Rapport de pente : libre, 1:1 … 20:1 |
-| Ctrl + molette | Vitesse max : 20 → 1000 km/h |
-| Accroupi + clic droit dans le vide | Vitesse suivante, ou annule la sélection en cours |
-
-En survie, chaque nœud posé par la règle consomme un nœud de rail de l'inventaire.
-
-> MTR n'oriente ses nœuds que dans 16 directions (tous les 22,5°). Le nœud prend la direction la plus proche de la pente, et le rail lui-même suit la pente exacte. Au raccord avec une voie MTR classique, le train change donc légèrement de cap (au plus 11°).
+**Rails rapides** : onglet créatif *La Papeterie - MTR*. Les connecteurs s’utilisent comme ceux de MTR (clic sur un nœud puis sur l’autre ; accroupi + clic pour poser et relier un nouveau nœud).
 
 ## 💬 Commandes et configuration
 
-Aucune commande ni configuration pour l'instant. La vitesse et la pente sont réglées directement sur l'outil.
+Aucune commande ni configuration.
 
 ## 🔧 Fonctionnement technique
 
-- Les rails droits portent le marqueur `lapapeterie_straight` dans leur liste de styles. MTR l'enregistre et le synchronise lui-même.
-- Un mixin sur `org.mtr.core.data.Rail` recalcule le tracé (`RailMath`) en ligne droite pour ces rails, avec les formules de segment droit de MTR, valables pour n'importe quel angle.
-- Changer le style d'un rail droit avec le sélecteur de MTR conserve le marqueur.
+- Un rail « tout droit » porte le marqueur `lapapeterie_straight` dans sa liste de styles : MTR l’enregistre et le synchronise lui-même.
+- Des mixins sur `org.mtr.core.data.Rail` et `RailMath` remplacent son tracé : ligne droite exacte, ou courbe de Bézier tangente au rail voisin quand un rail est collé à un bout (à chaque mise à jour des connexions de MTR, serveur et client).
+- Un mixin ajoute le bouton au menu du Pinceau (`RailModifierScreen`).
+- Les textures des connecteurs rapides sont celles du connecteur diamant de MTR, recolorées par `tools/gen_textures.js`.
 
 ## 🛠️ Compiler depuis les sources
 
@@ -96,12 +87,12 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 | [La Papeterie - FlenixRoads](https://github.com/Bready214/LaPapeterie-FlenixRoads) | Bready | Portage 1.20.1 de FlenixRoads : routes à hauteur variable, peintures au sol, trottoirs. |
 | [La Papeterie - MalisisDoors](https://github.com/Bready214/LaPapeterie-MalisisDoors) | Bready | Portage 1.20.1 de MalisisDoors : portes animées et coulissantes, rideaux, digicode… |
 | [La Papeterie - MinePhone](https://github.com/Bready214/LaPapeterie-MinePhone) | Bready | Téléphones fonctionnels : carte SIM, appels, messages, photos, store d'applications, MineChats. |
-| [La Papeterie - MTR](https://github.com/Yahiito/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : voies droites à pente exacte et outils pour les rails. |
+| [La Papeterie - MTR](https://github.com/Yahiito/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : rails tout droit au Pinceau et rails jusqu’à 1000 km/h. |
 | [La Papeterie - NoCraft](https://github.com/Yahiito/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
 | [La Papeterie - PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Bready | Création et personnalisation du personnage (taille, carrure, tête, couleur, nom RP). |
 | [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
 | [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 ## 📄 Crédits et licence
 
-- Addon pour [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) de Jonathan Ho et ses contributeurs. Mod non affilié à l'équipe MTR.
+- Addon pour [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) de Jonathan Ho et ses contributeurs. Mod non affilié à l'équipe MTR. Textures des connecteurs dérivées de celles de MTR (licence MIT).
 - Développé par **Yahiito** pour la suite La Papeterie. Tous droits réservés.

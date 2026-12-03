@@ -1,0 +1,5 @@
+{
+  "parent": "item/generated",
+  "textures": { "layer0": "lapapeterie_mtr:item/rail_connector_400" },
+  "overrides": [ { "predicate": { "mtr:selected": 1 }, "model": "lapapeterie_mtr:item/rail_connector_400_selected" } ]
+}

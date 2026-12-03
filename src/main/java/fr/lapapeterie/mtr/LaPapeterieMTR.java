@@ -1,7 +1,6 @@
 package fr.lapapeterie.mtr;
 
-import fr.lapapeterie.mtr.item.RegleDeVoieItem;
-import fr.lapapeterie.mtr.network.Network;
+import fr.lapapeterie.mtr.item.FastRailConnector;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -13,28 +12,42 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.mtr.mapping.holder.ItemSettings;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Mod(LaPapeterieMTR.MOD_ID)
 public final class LaPapeterieMTR {
 
     public static final String MOD_ID = "lapapeterie_mtr";
 
+    /** Vitesses des connecteurs ajoutes (MTR s'arrete a 300 km/h avec le rail diamant). */
+    public static final int[] SPEEDS = {350, 400, 500, 600, 800, 1000};
+
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
-    public static final RegistryObject<Item> REGLE_DE_VOIE = ITEMS.register("regle_de_voie",
-            () -> new RegleDeVoieItem(new Item.Properties().stacksTo(1)));
+    public static final List<RegistryObject<Item>> RAIL_CONNECTORS = new ArrayList<>();
+
+    static {
+        for (int speed : SPEEDS) {
+            RAIL_CONNECTORS.add(ITEMS.register("rail_connector_" + speed,
+                    () -> new FastRailConnector(speed, false, new ItemSettings(new Item.Properties()))));
+            RAIL_CONNECTORS.add(ITEMS.register("rail_connector_" + speed + "_one_way",
+                    () -> new FastRailConnector(speed, true, new ItemSettings(new Item.Properties()))));
+        }
+    }
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.lapapeterie_mtr"))
-            .icon(() -> new ItemStack(REGLE_DE_VOIE.get()))
-            .displayItems((params, output) -> output.accept(REGLE_DE_VOIE.get()))
+            .icon(() -> new ItemStack(RAIL_CONNECTORS.get(RAIL_CONNECTORS.size() - 2).get()))
+            .displayItems((params, output) -> RAIL_CONNECTORS.forEach(item -> output.accept(item.get())))
             .build());
 
     public LaPapeterieMTR() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modBus);
         TABS.register(modBus);
-        Network.register();
     }
 }

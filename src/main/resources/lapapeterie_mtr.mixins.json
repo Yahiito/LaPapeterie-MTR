@@ -8,6 +8,9 @@
     "RailMathMixin",
     "RailMixin"
   ],
+  "client": [
+    "RailModifierScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
