@@ -51,16 +51,19 @@ mixin {
 repositories {
     // MTR n'est pas publie sur un depot Maven : jar local dans libs/
     flatDir { dirs 'libs' }
+    // La Papeterie - Economie : publie avec ./gradlew publishToMavenLocal dans LaPapeterie-Economie
+    mavenLocal()
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("local:MTR-forge:${mtr_version}")
+    implementation fg.deobf("fr.lapapeterie:lapapeterie_economie:${economie_version}")
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 }
 
 tasks.named('processResources', ProcessResources).configure {
-    def props = [mod_version: mod_version, mtr_version: mtr_version]
+    def props = [mod_version: mod_version, mtr_version: mtr_version, economie_version: economie_version]
     inputs.properties props
     filesMatching('META-INF/mods.toml') {
         expand props

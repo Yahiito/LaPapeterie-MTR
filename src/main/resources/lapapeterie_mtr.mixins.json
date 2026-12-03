@@ -6,10 +6,12 @@
   "refmap": "lapapeterie_mtr.refmap.json",
   "mixins": [
     "RailMathMixin",
-    "RailMixin"
+    "RailMixin",
+    "PacketAddBalanceMixin"
   ],
   "client": [
-    "RailModifierScreenMixin"
+    "RailModifierScreenMixin",
+    "TicketMachineScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,6 @@
 package fr.lapapeterie.mtr;
 
+import fr.lapapeterie.mtr.block.ModBlocks;
 import fr.lapapeterie.mtr.item.FastRailConnector;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -42,11 +43,15 @@ public final class LaPapeterieMTR {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.lapapeterie_mtr"))
             .icon(() -> new ItemStack(RAIL_CONNECTORS.get(RAIL_CONNECTORS.size() - 2).get()))
-            .displayItems((params, output) -> RAIL_CONNECTORS.forEach(item -> output.accept(item.get())))
+            .displayItems((params, output) -> {
+                RAIL_CONNECTORS.forEach(item -> output.accept(item.get()));
+                ModBlocks.ALL.forEach(block -> output.accept(block.get()));
+            })
             .build());
 
     public LaPapeterieMTR() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModBlocks.BLOCKS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
     }

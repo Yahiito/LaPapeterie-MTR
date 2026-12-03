@@ -1,0 +1,1882 @@
+{
+ "rails": [
+  {
+   "id": "lp_beton",
+   "name": "Traverses béton (La Papeterie)",
+   "color": "A0A0A0",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_beton.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_bois",
+   "name": "Traverses bois (La Papeterie)",
+   "color": "6B4A2B",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_bois.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_ballast",
+   "name": "Ballast, traverses béton (La Papeterie)",
+   "color": "8C8577",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_ballast.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_ballast_bois",
+   "name": "Ballast, traverses bois (La Papeterie)",
+   "color": "7A6550",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_ballast_bois.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_tram_route",
+   "name": "Tram dans la chaussée (La Papeterie)",
+   "color": "3A3A3E",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_tram_route.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_tram_gazon",
+   "name": "Tram engazonné (La Papeterie)",
+   "color": "4E8A35",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_tram_gazon.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  },
+  {
+   "id": "lp_dalle",
+   "name": "Dalle béton métro (La Papeterie)",
+   "color": "8E8E8A",
+   "modelResource": "lapapeterie_mtr:models/rail/lp_dalle.obj",
+   "textureResource": "lapapeterie_mtr:models/rail/lp_rails.png",
+   "repeatInterval": 0.6
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "lp_metro_trailer",
+   "name": "Métro Papeterie - remorque",
+   "color": "1A9E8F",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:3",
+    "type:trailer",
+    "family:lp_metro",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "legacySpeedSoundBaseResource": "mpl_85",
+   "legacySpeedSoundCount": 48,
+   "legacyDoorSoundBaseResource": "mpl_85",
+   "legacyDoorCloseSoundTime": 1,
+   "length": 20,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_metro_cab_1",
+   "name": "Métro Papeterie - cabine avant",
+   "color": "1A9E8F",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 1,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:3",
+    "type:cab_1",
+    "family:lp_metro",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "legacySpeedSoundBaseResource": "mpl_85",
+   "legacySpeedSoundCount": 48,
+   "legacyDoorSoundBaseResource": "mpl_85",
+   "legacyDoorCloseSoundTime": 1,
+   "length": 20,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_metro_cab_2",
+   "name": "Métro Papeterie - cabine arrière",
+   "color": "1A9E8F",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 1,
+   "tags": [
+    "doors:3",
+    "type:cab_2",
+    "family:lp_metro",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "legacySpeedSoundBaseResource": "mpl_85",
+   "legacySpeedSoundCount": 48,
+   "legacyDoorSoundBaseResource": "mpl_85",
+   "legacyDoorCloseSoundTime": 1,
+   "length": 20,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_metro_cab_3",
+   "name": "Métro Papeterie - double cabine",
+   "color": "1A9E8F",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 1,
+   "couplingPadding2": 1,
+   "tags": [
+    "doors:3",
+    "type:cab_3",
+    "family:lp_metro",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/mpl_16.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_metro.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/mpl_16_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/mpl_16.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "legacySpeedSoundBaseResource": "mpl_85",
+   "legacySpeedSoundCount": 48,
+   "legacyDoorSoundBaseResource": "mpl_85",
+   "legacyDoorCloseSoundTime": 1,
+   "length": 20,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_ter_trailer",
+   "name": "TER Papeterie - remorque",
+   "color": "F2A900",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:3",
+    "type:trailer",
+    "family:lp_ter",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "bveSoundBaseResource": "br_423",
+   "length": 16,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_ter_cab_1",
+   "name": "TER Papeterie - cabine avant",
+   "color": "F2A900",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 3,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:3",
+    "type:cab_1",
+    "family:lp_ter",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "bveSoundBaseResource": "br_423",
+   "length": 16,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_ter_cab_2",
+   "name": "TER Papeterie - cabine arrière",
+   "color": "F2A900",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 3,
+   "tags": [
+    "doors:3",
+    "type:cab_2",
+    "family:lp_ter",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "bveSoundBaseResource": "br_423",
+   "length": 16,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_ter_cab_3",
+   "name": "TER Papeterie - double cabine",
+   "color": "F2A900",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 3,
+   "couplingPadding2": 3,
+   "tags": [
+    "doors:3",
+    "type:cab_3",
+    "family:lp_ter",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/br_423.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_ter.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/br_423_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/br_423.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "bveSoundBaseResource": "br_423",
+   "length": 16,
+   "bogie1Position": -6,
+   "bogie2Position": 6
+  },
+  {
+   "id": "lp_intercite_trailer",
+   "name": "Intercité Papeterie - remorque",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:trailer",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_default.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_mini_trailer",
+   "name": "Intercité Papeterie - remorque, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:trailer",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_default.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_cab_1",
+   "name": "Intercité Papeterie - cabine avant",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_mini_cab_1",
+   "name": "Intercité Papeterie - cabine avant, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_cab_2",
+   "name": "Intercité Papeterie - cabine arrière",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_mini_cab_2",
+   "name": "Intercité Papeterie - cabine arrière, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_cab_3",
+   "name": "Intercité Papeterie - double cabine",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_3",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_mini_cab_3",
+   "name": "Intercité Papeterie - double cabine, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_3",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_diesel_trailer",
+   "name": "Intercité Papeterie Diesel - remorque",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:trailer",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_default.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_diesel_mini_trailer",
+   "name": "Intercité Papeterie Diesel - remorque, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:trailer",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_default.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_diesel_cab_1",
+   "name": "Intercité Papeterie Diesel - cabine avant",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_diesel_mini_cab_1",
+   "name": "Intercité Papeterie Diesel - cabine avant, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_diesel_cab_2",
+   "name": "Intercité Papeterie Diesel - cabine arrière",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_diesel_mini_cab_2",
+   "name": "Intercité Papeterie Diesel - cabine arrière, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_2b.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_end_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_intercite_diesel_cab_3",
+   "name": "Intercité Papeterie Diesel - double cabine",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_3",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 25,
+   "bogie1Position": -8.5,
+   "bogie2Position": 8.5
+  },
+  {
+   "id": "lp_intercite_diesel_mini_cab_3",
+   "name": "Intercité Papeterie Diesel - double cabine, mini",
+   "color": "1F3E8C",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "doors:2",
+    "type:cab_3",
+    "family:lp_intercite",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_common.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_window_1a.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    },
+    {
+     "modelResource": "mtr:models/vehicle/class_802.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_intercite.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/class_802_head_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/class_802_mini.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "bveSoundBaseResource": "iet_diesel",
+   "length": 19,
+   "bogie1Position": -5.5,
+   "bogie2Position": 5.5
+  },
+  {
+   "id": "lp_tram_1",
+   "name": "Tram Papeterie - avant",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 12,
+   "width": 2,
+   "bogie1Position": -2.75,
+   "bogie2Position": 4,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_cab_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_cab_1.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_tram_low_floor_1",
+   "name": "Tram Papeterie - avant, plancher bas",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 12,
+   "width": 2,
+   "bogie1Position": -2.75,
+   "bogie2Position": 4,
+   "tags": [
+    "doors:2",
+    "type:cab_1",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_low_floor_cab_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_cab_1.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_2.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_2.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [],
+   "hasGangway1": false,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_tram_2",
+   "name": "Tram Papeterie - milieu",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 4,
+   "width": 2,
+   "bogie1Position": 0,
+   "bogie2Position": 0,
+   "tags": [
+    "doors:0",
+    "type:trailer",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_trailer.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_trailer.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_tram_low_floor_2",
+   "name": "Tram Papeterie - milieu, plancher bas",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 4,
+   "width": 2,
+   "bogie1Position": 0,
+   "bogie2Position": 0,
+   "tags": [
+    "doors:0",
+    "type:trailer",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_low_floor_trailer.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_trailer.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_2.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_2.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_tram_3",
+   "name": "Tram Papeterie - arrière",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 12,
+   "width": 2,
+   "bogie1Position": -4,
+   "bogie2Position": 2.75,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_cab_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_cab_2.json"
+    }
+   ],
+   "bogie1Models": [],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_tram_low_floor_3",
+   "name": "Tram Papeterie - arrière, plancher bas",
+   "color": "8C1C2E",
+   "transportMode": "TRAIN",
+   "length": 12,
+   "width": 2,
+   "bogie1Position": -4,
+   "bogie2Position": 2.75,
+   "tags": [
+    "doors:2",
+    "type:cab_2",
+    "family:lp_tram",
+    "iso_3166:FR",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/s700.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_tram.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/s700_low_floor_cab_2.json",
+     "positionDefinitionsResource": "mtr:properties/definition/s700_cab_2.json"
+    }
+   ],
+   "bogie1Models": [],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_2.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_2.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": false,
+   "hasBarrier1": false,
+   "hasBarrier2": false,
+   "legacyRiderOffset": 0,
+   "bveSoundBaseResource": "s700"
+  }
+ ]
+}

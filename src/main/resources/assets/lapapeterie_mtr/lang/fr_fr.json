@@ -13,5 +13,18 @@
   "item.lapapeterie_mtr.rail_connector_800": "Connecteur de rail (800 km/h)",
   "item.lapapeterie_mtr.rail_connector_800_one_way": "Connecteur de rail à sens unique (800 km/h)",
   "item.lapapeterie_mtr.rail_connector_1000": "Connecteur de rail (1000 km/h)",
-  "item.lapapeterie_mtr.rail_connector_1000_one_way": "Connecteur de rail à sens unique (1000 km/h)"
+  "item.lapapeterie_mtr.rail_connector_1000_one_way": "Connecteur de rail à sens unique (1000 km/h)",
+  "block.lapapeterie_mtr.quai_beton": "Quai en béton",
+  "block.lapapeterie_mtr.quai_bordure": "Bordure de quai",
+  "block.lapapeterie_mtr.bande_eveil": "Bande d'éveil de vigilance",
+  "block.lapapeterie_mtr.banc_quai": "Banc de quai",
+  "block.lapapeterie_mtr.poubelle_quai": "Poubelle de quai",
+  "block.lapapeterie_mtr.composteur": "Composteur",
+  "block.lapapeterie_mtr.panneau_quai": "Panneau de quai",
+  "block.lapapeterie_mtr.panneau_sortie": "Panneau Sortie",
+  "block.lapapeterie_mtr.horloge_quai": "Horloge de quai",
+  "lapapeterie_mtr.ticket.refused": "Paiement refusé : il faut %s sur ton compte (carte sur toi) ou en espèces",
+  "lapapeterie_mtr.ticket.paid": "Solde rechargé : %s payés par %s",
+  "lapapeterie_mtr.ticket.cash": "Espèces : %s",
+  "lapapeterie_mtr.ticket.price": "+%s de solde pour %s (carte ou espèces)"
 }

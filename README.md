@@ -2,12 +2,13 @@
 
 # 🚆 La Papeterie - MTR
 
-**Addon pour Minecraft Transit Railway : des rails « tout droit » parfaits réglables au Pinceau, et des connecteurs de rail plus rapides que le diamant (jusqu’à 1000 km/h).**
+**Addon pour Minecraft Transit Railway : rails « tout droit » réglables au Pinceau, rails jusqu’à 1000 km/h, nouveaux styles de voie, rames, blocs de gare et billets payés en euros avec La Papeterie - Économie.**
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
 ![Java](https://img.shields.io/badge/Java-17-007396)
 ![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-1F3E8C)
+![Économie](https://img.shields.io/badge/La%20Papeterie-%C3%89conomie-1F3E8C)
 ![MTR](https://img.shields.io/badge/MTR-4.0.5%2B-2E7D32)
 ![Côté](https://img.shields.io/badge/c%C3%B4t%C3%A9-client%20%2B%20serveur-555555)
 
@@ -32,11 +33,14 @@
 - **Raccord automatique** : si un autre rail est collé à un bout, le rail « tout droit » part dans son prolongement puis rejoint la ligne en douceur, sans angle. Le raccord se recalcule tout seul quand on ajoute ou retire un rail voisin.
 - **Rails rapides** : connecteurs de rail à **350, 400, 500, 600, 800 et 1000 km/h**, en version normale et à sens unique (MTR s’arrête à 300 km/h avec le rail diamant).
 
-*À venir : nouveaux styles de voie, rames, blocs de gare.*
+- **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
+- **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie*, à choisir dans le dépôt MTR. Ce sont des livrées originales posées sur des modèles de MTR.
+- **Blocs de gare** : quai en béton, bordure de quai (liseré blanc côté voie), bande d’éveil de vigilance, banc, poubelle, composteur, panneau de quai, panneau Sortie, horloge.
+- **Billets en euros** : au distributeur de billets MTR, la recharge du solde se paie avec l’argent de **La Papeterie - Économie** (1 € = 1 de solde) : compte bancaire si tu as ta carte sur toi, sinon espèces. Les émeraudes ne servent plus.
 
 ## 📦 Installation
 
-1. Installer **Forge 1.20.1** (47.x) et **Minecraft Transit Railway 4.0.5** ou plus récent.
+1. Installer **Forge 1.20.1** (47.x), **Minecraft Transit Railway 4.0.5** ou plus récent et **La Papeterie - Économie** 1.3.0 ou plus récent.
 2. Mettre `lapapeterie_mtr-X.Y.Z.jar` dans le dossier `mods/` **du serveur et de chaque client** : le tracé des rails est calculé des deux côtés.
 
 ## 🎮 Prise en main
@@ -46,7 +50,13 @@
 2. Dans le menu, cliquer sur **Tout droit : Non** → le bouton passe à *Oui* et le rail est redressé.
 3. Recliquer pour revenir à la courbe normale de MTR.
 
-**Rails rapides** : onglet créatif *La Papeterie - MTR*. Les connecteurs s’utilisent comme ceux de MTR (clic sur un nœud puis sur l’autre ; accroupi + clic pour poser et relier un nouveau nœud).
+**Styles de voie** : Pinceau → clic sur un rail → *Styles* : les styles « (La Papeterie) » sont dans la liste.
+
+**Rames** : dans l’écran du dépôt MTR, chercher « Papeterie ».
+
+**Billets** : clic droit sur un distributeur de billets MTR, puis *Ajouter* : le prix s’affiche en euros.
+
+**Rails rapides et blocs de gare** : onglet créatif *La Papeterie - MTR*. Les connecteurs s’utilisent comme ceux de MTR (clic sur un nœud puis sur l’autre ; accroupi + clic pour poser et relier un nouveau nœud).
 
 ## 💬 Commandes et configuration
 
@@ -57,12 +67,16 @@ Aucune commande ni configuration.
 - Un rail « tout droit » porte le marqueur `lapapeterie_straight` dans sa liste de styles : MTR l’enregistre et le synchronise lui-même.
 - Des mixins sur `org.mtr.core.data.Rail` et `RailMath` remplacent son tracé : ligne droite exacte, ou courbe de Bézier tangente au rail voisin quand un rail est collé à un bout (à chaque mise à jour des connexions de MTR, serveur et client).
 - Un mixin ajoute le bouton au menu du Pinceau (`RailModifierScreen`).
+- Styles de voie et rames : fichier `assets/mtr/mtr_custom_resources.json`, que MTR fusionne avec le sien. Générés par `tools/gen_rails.js`, `tools/gen_vehicles.js <assets/mtr extrait du jar MTR>` puis `tools/gen_resources.js`. Les logos de marques réelles sont effacés des livrées.
+- Blocs de gare : `tools/gen_blocks.js` (textures, modèles, blockstates, loot tables).
+- Billets : mixins sur `PacketAddBalance` (paiement via `EconomyAPI` / `CashHelper`) et `TicketMachineScreen` (prix en euros).
 - Les textures des connecteurs rapides sont celles du connecteur diamant de MTR, recolorées par `tools/gen_textures.js`.
 
 ## 🛠️ Compiler depuis les sources
 
 1. Copier `MTR-forge-4.0.5+1.20.1.jar` dans `libs/MTR-forge-4.0.5.jar` (voir `libs/README.md`).
-2. Lancer :
+2. Publier La Papeterie - Économie en local : `./gradlew publishToMavenLocal` dans son dépôt.
+3. Lancer :
 
 ```
 ./gradlew build
@@ -94,5 +108,5 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 | [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 ## 📄 Crédits et licence
 
-- Addon pour [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) de Jonathan Ho et ses contributeurs. Mod non affilié à l'équipe MTR. Textures des connecteurs dérivées de celles de MTR (licence MIT).
+- Addon pour [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) de Jonathan Ho et ses contributeurs. Mod non affilié à l'équipe MTR. Textures des connecteurs et des rames, et modèles des rames, dérivés de ceux de MTR (licence MIT).
 - Développé par **Yahiito** pour la suite La Papeterie. Tous droits réservés.
