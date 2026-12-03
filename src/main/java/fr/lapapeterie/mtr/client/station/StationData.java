@@ -21,14 +21,26 @@ public final class StationData {
     /** Un train affiche : heure, destination, ligne, voie, etat. */
     public record Row(long time, String destination, String line, int lineColor, String platform, long secondsLeft,
                       boolean atPlatform, boolean realtime, boolean terminating, long departure) {
+        /** Heure du jeu a laquelle passe le train (comme le telephone). */
         public String clock() {
-            return HHMM.format(Instant.ofEpochMilli(time));
+            return gameClock((time - now()) / 50, false);
         }
     }
 
     public static String stationName(BlockPos pos) {
         Station station = InitClient.findStation(new org.mtr.mapping.holder.BlockPos(pos));
         return station == null ? null : firstLanguage(station.getName());
+    }
+
+    /** Heure du jeu (jour Minecraft : 0 tick = 6h00), decalee de "ticksAhead" ticks. */
+    public static String gameClock(long ticksAhead, boolean seconds) {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        long t = (level == null ? 0 : level.getDayTime()) + Math.max(0, ticksAhead);
+        long inDay = ((t % 24000) + 24000) % 24000;
+        int h = (int) ((inDay / 1000 + 6) % 24), m = (int) (inDay % 1000 * 60 / 1000);
+        if (!seconds) return String.format("%02dh%02d", h, m);
+        int sec = (int) (inDay % 1000 * 3600 / 1000 % 60);
+        return String.format("%02d:%02d:%02d", h, m, sec);
     }
 
     public static long now() {

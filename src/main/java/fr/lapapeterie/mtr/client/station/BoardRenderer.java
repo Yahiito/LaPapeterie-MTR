@@ -57,7 +57,7 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
             if (i % 2 == 1) rect(vc, m, 0, y, W, y + ROW_H, alt, light, -0.2f);
         }
         text(font, pose, buffers, arrivals ? "Arrivées" : "Départs", 4, 5, YELLOW, light, 1.2f);
-        String clock = java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss"));
+        String clock = StationData.gameClock(0, false);
         text(font, pose, buffers, clock, W - 4 - font.width(clock), 5, WHITE, light, 1f);
         if (station != null) text(font, pose, buffers, cut(font, station, 110), 72, 5, 0xFFB8C8F0, light, 1f);
         if (station == null) {
