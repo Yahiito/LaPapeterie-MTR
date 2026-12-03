@@ -34,8 +34,10 @@
 - **Rails rapides** : connecteurs de rail à **350, 400, 500, 600, 800 et 1000 km/h**, en version normale et à sens unique (MTR s’arrête à 300 km/h avec le rail diamant).
 
 - **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
-- **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie*, à choisir dans le dépôt MTR. Ce sont des livrées originales posées sur des modèles de MTR.
+- **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie* (livrées originales sur des modèles de MTR), plus la rame à grande vitesse *Grande Vitesse Papeterie* (modèle original, livrées argent/prune et bleu/rose), à choisir dans le dépôt MTR.
 - **Blocs de gare** : quai en béton, bordure de quai (liseré blanc côté voie), bande d’éveil de vigilance, banc, poubelle, composteur, panneau de quai, panneau Sortie, horloge.
+- **Écrans de gare** : *Écran des départs* (bleu) et *Écran des arrivées* (vert), 3 blocs de large, à l’heure du jeu. Les trains viennent des horaires MTR de la gare : tous les joueurs voient la même chose. Clic droit = écran détaillé.
+- **Annonces en gare** : le *Détecteur de train*, posé au bord d’un quai, déclenche un jingle puis une annonce vocale (« va entrer en gare voie… », « va partir, attention à la fermeture des portes ») diffusée par les *Haut-parleurs de gare* de la même gare, pour tous les joueurs au même moment.
 - **Billets en euros** : au distributeur de billets MTR, la recharge du solde se paie avec l’argent de **La Papeterie - Économie** (1 € = 1 de solde) : compte bancaire si tu as ta carte sur toi, sinon espèces. Les émeraudes ne servent plus.
 
 ## 📦 Installation
@@ -55,6 +57,9 @@
 **Rames** : dans l’écran du dépôt MTR, chercher « Papeterie ».
 
 **Billets** : clic droit sur un distributeur de billets MTR, puis *Ajouter* : le prix s’affiche en euros.
+
+**Écrans et annonces** : poser un écran contre un mur dans une gare MTR ; poser un détecteur à moins de 5 blocs d’un quai et des haut-parleurs dans la gare. Clic droit sur le détecteur : arrivée + départ / arrivée seule / départ seul.
+Voix : Piper (voix naturelle) si `.minecraft/lapapeterie_mtr/` ou `.minecraft/colonylife/` contient `piper/piper.exe` et `voices/fr_FR-siwis-medium.onnx`, sinon voix Windows.
 
 **Rails rapides et blocs de gare** : onglet créatif *La Papeterie - MTR*. Les connecteurs s’utilisent comme ceux de MTR (clic sur un nœud puis sur l’autre ; accroupi + clic pour poser et relier un nouveau nœud).
 
