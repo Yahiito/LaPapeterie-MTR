@@ -13,33 +13,31 @@ fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
 
 // ---------------------------------------------------------------- palette (cases de l'atlas)
 const SLOTS = ['body', 'window', 'accent1', 'accent2', 'roof', 'skirt', 'door', 'floor', 'seat', 'end', 'light', 'nose', 'glass', 'grille', 'interior', 'black'];
-const RES = 16; // resolution UV du modele ; texture 64x64 => 4 px par unite UV
+// MTR lit uniquement le "box UV" (uv_offset) avec des tailles entieres : chaque couleur occupe une bande
+// de 160 x 80 px, assez grande pour deplier un cube de 40 x 38 x 32 px. Les cubes longs sont coupes tous les 32 px.
+const TW = 160, BAND = 80, TH = BAND * SLOTS.length;
 function uvOf(slot) {
   const k = SLOTS.indexOf(slot);
-  if (k < 0) throw new Error('slot ' + slot);
-  const u = (k % 4) * 4, v = Math.floor(k / 4) * 4;
-  return [u + 1, v + 1, u + 3, v + 3];
+  if (k < 0) throw new Error("slot " + slot);
+  return [0, k * BAND];
 }
 
 // ---------------------------------------------------------------- construction des cubes
 class Model {
   constructor() { this.groups = new Map(); this.elements = []; }
   cube(group, name, from, to, slot, opts = {}) {
-    const uuid = crypto.randomUUID();
-    const faces = {};
-    for (const f of ['north', 'east', 'south', 'west', 'up', 'down']) {
-      const s = (opts.faces && opts.faces[f]) || slot;
-      faces[f] = { uv: uvOf(s), texture: 0 };
+    from = from.map(Math.round); to = to.map(Math.round);
+    for (let i = 0; i < 3; i++) if (to[i] <= from[i]) to[i] = from[i] + 1;
+    for (let z = from[2], n = 0; z < to[2]; z += 32, n++) {
+      const uuid = crypto.randomUUID();
+      const el = { name: name + (n ? "_" + n : ""), box_uv: true, rescale: false, locked: false, shade: true, mirror_uv: false,
+        from: [from[0], from[1], z], to: [to[0], to[1], Math.min(to[2], z + 32)], autouv: 0, color: 0,
+        origin: opts.origin || [0, 0, 0], uv_offset: uvOf(slot), type: "cube", uuid };
+      if (opts.rotation) el.rotation = opts.rotation;
+      this.elements.push(el);
+      if (!this.groups.has(group)) this.groups.set(group, []);
+      this.groups.get(group).push(uuid);
     }
-    const el = {
-      name, box_uv: false, rescale: false, locked: false, render_order: 'default', allow_mirror_modeling: true,
-      from: from.map(n => +n.toFixed(4)), to: to.map(n => +n.toFixed(4)), autouv: 0, color: 0,
-      origin: opts.origin || [0, 0, 0], faces, type: 'cube', uuid,
-    };
-    if (opts.rotation) el.rotation = opts.rotation;
-    this.elements.push(el);
-    if (!this.groups.has(group)) this.groups.set(group, []);
-    this.groups.get(group).push(uuid);
   }
   // Cube symetrique en x (cote gauche + cote droit)
   pair(group, name, x0, x1, y0, y1, z0, z1, slot, opts = {}) {
@@ -48,15 +46,15 @@ class Model {
   }
   toBbmodel(name) {
     return {
-      meta: { format_version: '4.10', model_format: 'modded_entity', box_uv: false },
+      meta: { format_version: '4.10', model_format: 'modded_entity', box_uv: true },
       name, model_identifier: name, modded_entity_flip_y: true,
-      resolution: { width: RES, height: RES },
+      resolution: { width: TW, height: TH },
       elements: this.elements,
       outliner: [...this.groups.entries()].map(([g, children]) => ({
         name: g, origin: [0, 0, 0], color: 0, uuid: crypto.randomUUID(), export: true, mirror_uv: false,
         isOpen: false, locked: false, visibility: true, autouv: 0, children,
       })),
-      textures: [{ name: name + '.png', id: '0', width: 64, height: 64, uv_width: RES, uv_height: RES, render_mode: 'default' }],
+      textures: [{ name: name + '.png', id: '0', width: TW, height: TH, uv_width: TW, uv_height: TH, render_mode: 'default' }],
     };
   }
 }
@@ -67,8 +65,8 @@ const ROOF = 38;       // hauteur du toit
 function body(m, zA, zB, withWindows) {
   m.pair('body', 'skirt', W - 1, W - 0.5, -6, 2, zA, zB, 'skirt');
   m.pair('body', 'wall_low', W - 0.5, W, 2, 12, zA, zB, 'body');
-  m.pair('body', 'stripe', W, W + 0.08, 8, 10, zA, zB, 'accent1');
-  m.pair('body', 'stripe2', W, W + 0.08, 10, 11, zA, zB, 'accent2');
+  m.pair('body', 'stripe', W, W + 1, 8, 10, zA, zB, 'accent1');
+  m.pair('body', 'stripe2', W, W + 1, 10, 11, zA, zB, 'accent2');
   if (withWindows) {
     m.pair('body', 'window_band', W - 0.5, W, 12, 24, zA, zB, 'window');
   } else {
@@ -124,9 +122,9 @@ function powerCar() {
   const NOSE = 64; // longueur du nez
   body(m, -L + NOSE, L, false);
   // Grilles d'aeration sur les flancs
-  for (let z = -L + NOSE + 20; z < L - 40; z += 36) m.pair('body', 'grille' + z, W, W + 0.08, 14, 24, z, z + 24, 'grille');
+  for (let z = -L + NOSE + 20; z < L - 40; z += 36) m.pair('body', 'grille' + z, W, W + 1, 14, 24, z, z + 24, 'grille');
   // Porte de cabine
-  m.pair('door', 'cab_door', W, W + 0.08, 2, 28, -L + NOSE + 4, -L + NOSE + 14, 'door');
+  m.pair('door', 'cab_door', W, W + 1, 2, 28, -L + NOSE + 4, -L + NOSE + 14, 'door');
   // Nez profile : tranches dont la largeur et la hauteur diminuent (profil parabolique)
   const slices = 16;
   for (let i = 0; i < slices; i++) {
@@ -137,10 +135,10 @@ function powerCar() {
     const top = 12 + (ROOF - 12) * k;
     const glassFrom = 0.45, glassTo = 0.8;               // zone du pare-brise
     const isGlass = t0 >= glassFrom && t1 <= glassTo;
-    m.cube('head', 'nose_low' + i, [-half, -6, z0], [half, 8, z1], 'nose', { faces: { up: 'nose' } });
-    m.cube('head', 'nose_stripe' + i, [-half - 0.05, 8, z0], [half + 0.05, 10, z1], 'accent1');
-    m.cube('head', 'nose_high' + i, [-half, 10, z0], [half, top, z1], 'nose',
-      { faces: { up: isGlass ? 'glass' : 'nose' } });
+    m.cube('head', 'nose_low' + i, [-half, -6, z0], [half, 8, z1], 'nose');
+    m.cube('head', 'nose_stripe' + i, [-half - 1, 8, z0], [half + 1, 10, z1], 'accent1');
+    m.cube('head', 'nose_high' + i, [-half, 10, z0], [half, top, z1], 'nose', 'nose');
+    if (isGlass) m.cube('head', 'windshield' + i, [-half + 3, top, z0], [half - 3, top + 1, z1], 'glass');
   }
   // Pare-brise (plaque sombre sur le dessus du nez) et phares
   m.cube('head', 'headlight_l', [-8, 2, -L - 0.1], [-4, 5, -L + 1], 'light');
@@ -170,13 +168,12 @@ const LIVERIES = {
 };
 function hex(c) { return [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)); }
 for (const [id, lv] of Object.entries(LIVERIES)) {
-  const img = { w: 64, h: 64, px: Buffer.alloc(64 * 64 * 4) };
+  const img = { w: TW, h: TH, px: Buffer.alloc(TW * TH * 4) };
   SLOTS.forEach((slot, k) => {
     const [r, g, b] = hex(lv[slot]);
-    const ox = (k % 4) * 16, oy = Math.floor(k / 4) * 16;
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-      const i = ((oy + y) * 64 + ox + x) * 4;
-      const shade = slot === 'grille' && y % 4 < 2 ? 0.8 : 1;
+    for (let y = 0; y < BAND; y++) for (let x = 0; x < TW; x++) {
+      const i = ((k * BAND + y) * TW + x) * 4;
+      const shade = slot === "grille" && y % 4 < 2 ? 0.8 : 1;
       img.px[i] = r * shade; img.px[i + 1] = g * shade; img.px[i + 2] = b * shade; img.px[i + 3] = 255;
     }
   });
