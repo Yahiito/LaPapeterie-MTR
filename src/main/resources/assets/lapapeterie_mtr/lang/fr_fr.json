@@ -29,5 +29,6 @@
   "lapapeterie_mtr.ticket.price": "+%s de solde pour %s (carte ou espèces)",
   "block.lapapeterie_mtr.ecran_departs": "Écran des départs",
   "block.lapapeterie_mtr.ecran_arrivees": "Écran des arrivées",
-  "block.lapapeterie_mtr.detecteur_train": "Détecteur de train (annonces)"
+  "block.lapapeterie_mtr.detecteur_train": "Détecteur de train (annonces)",
+  "block.lapapeterie_mtr.haut_parleur": "Haut-parleur de gare"
 }

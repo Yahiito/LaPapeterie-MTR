@@ -127,11 +127,11 @@ public final class Announcer {
         }
     }
 
-    /** Carillon original a trois notes (mi - do - sol), genere a la volee en WAV 16 bits mono. */
+    /** Jingle original a quatre notes montantes (do - mi - sol - do), genere a la volee en WAV 16 bits mono. */
     private static byte[] chime() throws IOException {
         int rate = 22050;
-        double[] notes = {659.25, 523.25, 783.99};
-        int noteLen = (int) (rate * 0.45);
+        double[] notes = {523.25, 659.25, 783.99, 1046.5};
+        int noteLen = (int) (rate * 0.32);
         short[] pcm = new short[noteLen * notes.length + rate / 4];
         for (int n = 0; n < notes.length; n++) {
             for (int i = 0; i < noteLen * 2 && n * noteLen + i < pcm.length; i++) {
@@ -165,12 +165,23 @@ public final class Announcer {
         }
     }
 
-    private static float volume(BlockPos pos) {
+    /**
+     * Le son sort des haut-parleurs de la meme gare que le detecteur (ou a 64 blocs s il est hors gare) :
+     * volume selon le haut-parleur le plus proche du joueur (portee ~20 blocs).
+     */
+    private static float volume(BlockPos detector) {
         Minecraft mc = Minecraft.getInstance();
         float master = mc.options.getSoundSourceVolume(SoundSource.BLOCKS) * mc.options.getSoundSourceVolume(SoundSource.MASTER);
         if (mc.player == null) return 0;
-        double d = Math.sqrt(mc.player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
-        return (float) (master * Math.max(0, Math.min(1, 1.2 - d / 48.0)));
+        String station = StationData.stationName(detector);
+        double best = 0;
+        for (BlockPos sp : fr.lapapeterie.mtr.station.SpeakerBlockEntity.CLIENT_SPEAKERS) {
+            boolean same = station != null ? station.equals(StationData.stationName(sp)) : sp.closerThan(detector, 64);
+            if (!same) continue;
+            double d = Math.sqrt(mc.player.distanceToSqr(sp.getX() + 0.5, sp.getY() + 0.5, sp.getZ() + 0.5));
+            best = Math.max(best, Math.min(1, 1.25 - d / 20.0));
+        }
+        return (float) (master * best);
     }
 
     private Announcer() {

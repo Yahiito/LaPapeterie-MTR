@@ -26,6 +26,10 @@ public final class StationContent {
     public static final RegistryObject<Block> DETECTEUR_TRAIN = ModBlocks.register("detecteur_train",
             () -> new DetectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5f, 6f).sound(SoundType.METAL)));
 
+    public static final RegistryObject<Block> HAUT_PARLEUR = ModBlocks.register("haut_parleur",
+            () -> new SpeakerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5f, 6f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<SpeakerBlockEntity>> SPEAKER_BE = BLOCK_ENTITIES.register("haut_parleur",
+            () -> BlockEntityType.Builder.of(SpeakerBlockEntity::new, HAUT_PARLEUR.get()).build(null));
     public static final RegistryObject<BlockEntityType<BoardBlockEntity>> BOARD_BE = BLOCK_ENTITIES.register("ecran",
             () -> BlockEntityType.Builder.of(BoardBlockEntity::new, ECRAN_DEPARTS.get(), ECRAN_ARRIVEES.get()).build(null));
     public static final RegistryObject<BlockEntityType<DetectorBlockEntity>> DETECTOR_BE = BLOCK_ENTITIES.register("detecteur_train",

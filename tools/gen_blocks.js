@@ -72,6 +72,8 @@ tex("ecran_dos", (x, y, n) => { const v = 70 + n * 12 + (x % 8 === 0 ? -15 : 0);
 tex("detecteur_side", (x, y, n) => (x >= 5 && x <= 10 && y >= 5 && y <= 10) ? ((x - 7.5) ** 2 + (y - 7.5) ** 2 < 5 ? [220, 40, 40] : [30, 30, 32]) : [110 + n * 15, 112 + n * 15, 118 + n * 15]);
 tex("detecteur_top", (x, y, n) => (x === 0 || y === 0 || x === 15 || y === 15) ? [60, 60, 64] : (y % 4 === 2 ? [250, 200, 0] : [120 + n * 15, 122 + n * 15, 128 + n * 15]));
 
+tex("haut_parleur", (x, y, n) => (x % 2 === 0 && y % 2 === 0 && x > 1 && x < 14 && y > 1 && y < 14) ? [35, 35, 38] : [215 + n * 10, 215 + n * 10, 210 + n * 10]);
+
 // ---------------------------------------------------------------- modeles (elements Minecraft)
 const T = n => `lapapeterie_mtr:block/${n}`;
 function el(from, to, faces, extra = {}) {
@@ -82,6 +84,8 @@ function el(from, to, faces, extra = {}) {
 const all = t => ({ north: t, south: t, east: t, west: t, up: t, down: t });
 
 const MODELS = {
+  haut_parleur: { parent: "minecraft:block/block", textures: { particle: T("haut_parleur"), h: T("haut_parleur"), m: T("metal_gris") },
+    elements: [el([7.5, 13, 7.5], [8.5, 16, 8.5], all("m")), el([4, 6, 5], [12, 13, 11], { north: "h", south: "m", east: "m", west: "m", up: "m", down: "m" })] },
   ecran_departs: { parent: "minecraft:block/block", textures: { particle: T("ecran_dos"), f: T("ecran_face"), d: T("ecran_dos") },
     elements: [el([0, 0, 14], [16, 16, 16], { north: "f", south: "d", east: "d", west: "d", up: "d", down: "d" })] },
   ecran_arrivees: { parent: "lapapeterie_mtr:block/ecran_departs" },
@@ -129,7 +133,7 @@ const MODELS = {
 for (const [name, model] of Object.entries(MODELS)) write(path.join(A, 'models/block', name + '.json'), model);
 
 // ---------------------------------------------------------------- blockstates (orientes ou non)
-const ORIENTED = ["ecran_departs", "ecran_arrivees", 'quai_bordure', 'banc_quai', 'composteur', 'panneau_quai', 'panneau_sortie', 'horloge_quai'];
+const ORIENTED = ["haut_parleur", "ecran_departs", "ecran_arrivees", 'quai_bordure', 'banc_quai', 'composteur', 'panneau_quai', 'panneau_sortie', 'horloge_quai'];
 const Y = { north: 0, east: 90, south: 180, west: 270 };
 for (const name of Object.keys(MODELS)) {
   const model = `lapapeterie_mtr:block/${name}`;

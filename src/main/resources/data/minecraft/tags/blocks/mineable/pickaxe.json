@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "lapapeterie_mtr:haut_parleur",
     "lapapeterie_mtr:ecran_departs",
     "lapapeterie_mtr:ecran_arrivees",
     "lapapeterie_mtr:detecteur_train",

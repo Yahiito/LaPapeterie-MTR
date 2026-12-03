@@ -29,5 +29,6 @@
   "lapapeterie_mtr.ticket.price": "+%s balance for %s (card or cash)",
   "block.lapapeterie_mtr.ecran_departs": "Departures board",
   "block.lapapeterie_mtr.ecran_arrivees": "Arrivals board",
-  "block.lapapeterie_mtr.detecteur_train": "Train detector (announcements)"
+  "block.lapapeterie_mtr.detecteur_train": "Train detector (announcements)",
+  "block.lapapeterie_mtr.haut_parleur": "Station loudspeaker"
 }
