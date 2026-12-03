@@ -11,11 +11,14 @@ fs.mkdirSync(path.join(D, 'loot_tables/blocks'), { recursive: true });
 const write = (file, obj) => fs.writeFileSync(file, JSON.stringify(obj, null, 2) + '\n');
 
 // ---------------------------------------------------------------- textures 16x16
+// Textures 64x64 : le motif est dessine sur une grille 16x16, le bruit (grain) est calcule a chaque pixel.
+const TS = 64;
 function tex(name, fn) {
-  const img = { w: 16, h: 16, px: Buffer.alloc(16 * 16 * 4) };
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    const [r, g, b, a = 255] = fn(x, y, noise(x + name.length * 31, y + name.charCodeAt(0)));
-    const i = (y * 16 + x) * 4;
+  const img = { w: TS, h: TS, px: Buffer.alloc(TS * TS * 4) };
+  for (let y = 0; y < TS; y++) for (let x = 0; x < TS; x++) {
+    const n = noise(x + name.length * 31, y + name.charCodeAt(0)) * 0.7 + noise((x >> 2) + 7, (y >> 2) + 3) * 0.3;
+    const [r, g, b, a = 255] = fn(x >> 2, y >> 2, n);
+    const i = (y * TS + x) * 4;
     img.px[i] = clamp(r); img.px[i + 1] = clamp(g); img.px[i + 2] = clamp(b); img.px[i + 3] = a;
   }
   writePng(path.join(A, 'textures/block', name + '.png'), img);

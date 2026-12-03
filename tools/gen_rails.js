@@ -8,8 +8,8 @@ const { writePng, noise } = require('./png');
 const OUT_MODELS = path.join(__dirname, '../src/main/resources/assets/lapapeterie_mtr/models/rail');
 fs.mkdirSync(OUT_MODELS, { recursive: true });
 
-// ---------------------------------------------------------------- atlas 128x128, cases de 32x32
-const SW = 32;
+// ---------------------------------------------------------------- atlas 256x256, cases de 64x64
+const SW = 64;
 const SWATCHES = {
   steel: [0, 0], steel_top: [1, 0], concrete: [2, 0], wood: [3, 0],
   ballast: [0, 1], asphalt: [1, 1], groove: [2, 1], concrete_dark: [3, 1],
@@ -17,23 +17,24 @@ const SWATCHES = {
 };
 function swatchPixel(name, x, y) {
   const n = noise(x * 7 + name.length * 13, y * 11 + name.charCodeAt(0));
+  x = x / 2; y = y / 2; // motifs a l'echelle d'une case de 32 px
   switch (name) {
     case 'steel': { const v = 95 + n * 25; return [v, v * 0.95, v * 0.9]; }
     case 'steel_top': { const v = 175 + n * 40; return [v, v, v * 1.02]; }
     case 'concrete': { const v = 160 + n * 30; return [v, v * 0.98, v * 0.94]; }
     case 'concrete_dark': { const v = 115 + n * 25; return [v, v * 0.98, v * 0.95]; }
     case 'wood': { const g = (Math.sin(y * 0.9 + n * 3) + 1) / 2; return [85 + g * 30 + n * 10, 55 + g * 20, 35 + g * 10]; }
-    case 'ballast': { const k = noise(x * 3, y * 3); const v = 90 + k * 80; return [v, v * 0.96, v * 0.9]; }
+    case 'ballast': { const k = noise(Math.floor(x) * 3, Math.floor(y) * 3); const v = 90 + k * 80; return [v, v * 0.96, v * 0.9]; }
     case 'asphalt': { const v = 55 + n * 25; return [v, v, v * 1.05]; }
     case 'groove': return [25, 25, 28];
     case 'grass': return [70 + n * 30, 120 + n * 40, 50 + n * 20];
     case 'fastener': { const v = 50 + n * 20; return [v, v, v]; }
-    case 'paving': { const joint = x % 16 < 1 || y % 8 < 1; const v = joint ? 120 : 175 + n * 25; return [v, v * 0.97, v * 0.92]; }
+    case 'paving': { const joint = x % 16 < 0.5 || y % 8 < 0.5; const v = joint ? 120 : 175 + n * 25; return [v, v * 0.97, v * 0.92]; }
     case 'slab': { const v = 140 + n * 20; return [v, v, v * 0.97]; }
   }
   return [255, 0, 255];
 }
-const ATLAS = 128;
+const ATLAS = 256;
 const atlas = { w: ATLAS, h: ATLAS, px: Buffer.alloc(ATLAS * ATLAS * 4) };
 for (const [name, [cx, cy]] of Object.entries(SWATCHES)) {
   for (let y = 0; y < SW; y++) for (let x = 0; x < SW; x++) {
