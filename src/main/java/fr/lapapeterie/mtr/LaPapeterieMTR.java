@@ -20,6 +20,7 @@ import java.util.List;
 
 @Mod(LaPapeterieMTR.MOD_ID)
 public final class LaPapeterieMTR {
+    public static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("lapapeterie_mtr");
 
     public static final String MOD_ID = "lapapeterie_mtr";
 
@@ -51,7 +52,9 @@ public final class LaPapeterieMTR {
 
     public LaPapeterieMTR() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        fr.lapapeterie.mtr.station.StationContent.init();
         ModBlocks.BLOCKS.register(modBus);
+        fr.lapapeterie.mtr.station.StationContent.BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
     }

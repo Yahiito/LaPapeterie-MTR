@@ -26,5 +26,8 @@
   "lapapeterie_mtr.ticket.refused": "Payment refused: you need %s in your account (card on you) or in cash",
   "lapapeterie_mtr.ticket.paid": "Balance topped up: %s paid by %s",
   "lapapeterie_mtr.ticket.cash": "Cash: %s",
-  "lapapeterie_mtr.ticket.price": "+%s balance for %s (card or cash)"
+  "lapapeterie_mtr.ticket.price": "+%s balance for %s (card or cash)",
+  "block.lapapeterie_mtr.ecran_departs": "Departures board",
+  "block.lapapeterie_mtr.ecran_arrivees": "Arrivals board",
+  "block.lapapeterie_mtr.detecteur_train": "Train detector (announcements)"
 }

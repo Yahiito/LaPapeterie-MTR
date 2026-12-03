@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "lapapeterie_mtr:ecran_departs",
+    "lapapeterie_mtr:ecran_arrivees",
+    "lapapeterie_mtr:detecteur_train",
     "lapapeterie_mtr:quai_beton",
     "lapapeterie_mtr:quai_bordure",
     "lapapeterie_mtr:bande_eveil",

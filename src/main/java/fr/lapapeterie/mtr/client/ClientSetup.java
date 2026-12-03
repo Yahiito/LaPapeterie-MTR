@@ -15,6 +15,11 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(fr.lapapeterie.mtr.station.StationContent.BOARD_BE.get(), fr.lapapeterie.mtr.client.station.BoardRenderer::new);
+    }
+
+    @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         // Meme indicateur que les connecteurs MTR : texture "selectionne" apres le premier clic sur un noeud.
         event.enqueueWork(() -> LaPapeterieMTR.RAIL_CONNECTORS.forEach(item -> ItemProperties.register(item.get(),

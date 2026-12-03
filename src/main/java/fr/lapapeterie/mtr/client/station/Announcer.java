@@ -1,0 +1,178 @@
+package fr.lapapeterie.mtr.client.station;
+
+import com.google.gson.JsonObject;
+import fr.lapapeterie.mtr.LaPapeterieMTR;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
+import net.minecraftforge.fml.loading.FMLPaths;
+
+import javax.sound.sampled.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Base64;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Annonces de gare : carillon (original) puis voix de synthese, comme dans La Papeterie - ColonyLife :
+ *  1) Piper (voix neuronale, hors ligne) cherche dans .minecraft/lapapeterie_mtr/ puis .minecraft/colonylife/
+ *     (piper/piper.exe + voices/fr_FR-siwis-medium.onnx) ;
+ *  2) sinon les voix Windows.
+ * Le son est joue localement par chaque client, avec un volume selon la distance au detecteur.
+ */
+public final class Announcer {
+    private static final String VOICE = "fr_FR-siwis-medium";
+    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "LaPapeterie-MTR-annonces");
+        t.setDaemon(true);
+        return t;
+    });
+    private static Process piper, win;
+    private static BufferedWriter piperIn, winIn;
+    private static BufferedReader piperOut, winOut;
+    private static boolean piperFailed, winFailed, warned;
+    private static Path dir;
+    private static int counter;
+
+    public static void say(String text, BlockPos pos) {
+        WORKER.submit(() -> {
+            try {
+                if (dir == null) dir = Files.createTempDirectory("lapapeterie_mtr");
+                Path f = dir.resolve("a" + (counter++ % 4) + ".wav");
+                Files.deleteIfExists(f);
+                boolean voice = piperSay(text, f) || winSay(text, f);
+                play(chime(), pos);
+                if (voice) play(Files.readAllBytes(f), pos);
+                else if (!warned) {
+                    warned = true;
+                    Minecraft.getInstance().execute(() -> {
+                        if (Minecraft.getInstance().player != null)
+                            Minecraft.getInstance().player.sendSystemMessage(Component.literal("§e[MTR] Annonce : " + text));
+                    });
+                }
+            } catch (Exception e) {
+                LaPapeterieMTR.LOG.warn("Annonce de gare impossible", e);
+            }
+        });
+    }
+
+    private static Path base() {
+        Path own = FMLPaths.GAMEDIR.get().resolve("lapapeterie_mtr");
+        if (Files.exists(own.resolve("piper/piper.exe"))) return own;
+        return FMLPaths.GAMEDIR.get().resolve("colonylife");
+    }
+
+    private static boolean piperSay(String text, Path out) {
+        if (piperFailed) return false;
+        try {
+            if (piper == null || !piper.isAlive()) {
+                Path base = base();
+                Path exe = base.resolve("piper/piper.exe"), model = base.resolve("voices/" + VOICE + ".onnx");
+                if (!Files.exists(exe) || !Files.exists(model)) {
+                    LaPapeterieMTR.LOG.info("Piper absent ({}), voix Windows utilisees", base);
+                    piperFailed = true;
+                    return false;
+                }
+                piper = new ProcessBuilder(exe.toString(), "-m", model.toString(), "--json-input", "-q",
+                        "--noise_scale", "0.4", "--noise_w", "0.5")
+                        .directory(exe.getParent().toFile()).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+                piperIn = new BufferedWriter(new OutputStreamWriter(piper.getOutputStream(), StandardCharsets.UTF_8));
+                piperOut = new BufferedReader(new InputStreamReader(piper.getInputStream(), StandardCharsets.UTF_8));
+            }
+            JsonObject j = new JsonObject();
+            j.addProperty("text", text);
+            j.addProperty("length_scale", 1.08f);
+            j.addProperty("output_file", out.toAbsolutePath().toString());
+            piperIn.write(j.toString());
+            piperIn.newLine();
+            piperIn.flush();
+            piperOut.readLine();
+            return Files.exists(out) && Files.size(out) > 44;
+        } catch (Exception e) {
+            LaPapeterieMTR.LOG.warn("Piper en echec", e);
+            piperFailed = true;
+            return false;
+        }
+    }
+
+    private static boolean winSay(String text, Path out) {
+        if (winFailed || !System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")) return false;
+        try {
+            if (win == null || !win.isAlive()) {
+                Path script = dir.resolve("tts.ps1");
+                try (InputStream s = Announcer.class.getResourceAsStream("/assets/lapapeterie_mtr/tts.ps1")) {
+                    Files.copy(s, script, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+                win = new ProcessBuilder("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script.toString())
+                        .redirectErrorStream(true).start();
+                winIn = new BufferedWriter(new OutputStreamWriter(win.getOutputStream(), StandardCharsets.UTF_8));
+                winOut = new BufferedReader(new InputStreamReader(win.getInputStream(), StandardCharsets.UTF_8));
+                String ready = winOut.readLine();
+                if (ready == null || !ready.startsWith("READY")) throw new IOException("TTS : " + ready);
+            }
+            String b64 = Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8));
+            winIn.write("Microsoft Hortense\t+0%\t-5%\t" + out.toAbsolutePath() + "\t" + b64 + "\n");
+            winIn.flush();
+            String res = winOut.readLine();
+            return res != null && res.startsWith("OK");
+        } catch (IOException e) {
+            LaPapeterieMTR.LOG.warn("Voix Windows indisponibles", e);
+            winFailed = true;
+            return false;
+        }
+    }
+
+    /** Carillon original a trois notes (mi - do - sol), genere a la volee en WAV 16 bits mono. */
+    private static byte[] chime() throws IOException {
+        int rate = 22050;
+        double[] notes = {659.25, 523.25, 783.99};
+        int noteLen = (int) (rate * 0.45);
+        short[] pcm = new short[noteLen * notes.length + rate / 4];
+        for (int n = 0; n < notes.length; n++) {
+            for (int i = 0; i < noteLen * 2 && n * noteLen + i < pcm.length; i++) {
+                double t = i / (double) rate, env = Math.exp(-t * 3.2);
+                double v = Math.sin(2 * Math.PI * notes[n] * t) * 0.6 + Math.sin(4 * Math.PI * notes[n] * t) * 0.15;
+                int k = n * noteLen + i;
+                pcm[k] = (short) Math.max(-32767, Math.min(32767, pcm[k] + v * env * 9000));
+            }
+        }
+        ByteArrayOutputStream raw = new ByteArrayOutputStream();
+        for (short s : pcm) { raw.write(s & 255); raw.write(s >> 8 & 255); }
+        ByteArrayOutputStream wav = new ByteArrayOutputStream();
+        AudioSystem.write(new AudioInputStream(new ByteArrayInputStream(raw.toByteArray()),
+                new AudioFormat(rate, 16, 1, true, false), pcm.length), AudioFileFormat.Type.WAVE, wav);
+        return wav.toByteArray();
+    }
+
+    private static void play(byte[] wav, BlockPos pos) throws Exception {
+        try (AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(new ByteArrayInputStream(wav)))) {
+            Clip clip = AudioSystem.getClip();
+            clip.open(ais);
+            float vol = volume(pos);
+            if (vol <= 0.01f) { clip.close(); return; }
+            if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+                FloatControl g = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+                g.setValue(Math.max(g.getMinimum(), Math.min(g.getMaximum(), (float) (20 * Math.log10(vol)))));
+            }
+            clip.start();
+            Thread.sleep(clip.getMicrosecondLength() / 1000 + 150);
+            clip.close();
+        }
+    }
+
+    private static float volume(BlockPos pos) {
+        Minecraft mc = Minecraft.getInstance();
+        float master = mc.options.getSoundSourceVolume(SoundSource.BLOCKS) * mc.options.getSoundSourceVolume(SoundSource.MASTER);
+        if (mc.player == null) return 0;
+        double d = Math.sqrt(mc.player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
+        return (float) (master * Math.max(0, Math.min(1, 1.2 - d / 48.0)));
+    }
+
+    private Announcer() {
+    }
+}

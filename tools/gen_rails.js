@@ -60,7 +60,8 @@ class Mesh {
     const [cx, cy] = SWATCHES[swatch];
     const m = 1 / ATLAS; // marge d'un pixel
     const u0 = (cx * SW) / ATLAS + m, u1 = ((cx + 1) * SW) / ATLAS - m;
-    const v0 = 1 - ((cy + 1) * SW) / ATLAS + m, v1 = 1 - (cy * SW) / ATLAS - m;
+    // MTR lit les coordonnees v de haut en bas (pas d'inversion OpenGL).
+    const v0 = (cy * SW) / ATLAS + m, v1 = ((cy + 1) * SW) / ATLAS - m;
     const uvs = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
     const base = this.v.length, tb = this.vt.length;
     pts.forEach(p => this.v.push(p));

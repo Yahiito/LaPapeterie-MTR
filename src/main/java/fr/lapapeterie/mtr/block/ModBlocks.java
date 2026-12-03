@@ -56,7 +56,7 @@ public final class ModBlocks {
     private ModBlocks() {
     }
 
-    private static <T extends Block> RegistryObject<T> register(String name, Supplier<T> block) {
+    public static <T extends Block> RegistryObject<T> register(String name, Supplier<T> block) {
         RegistryObject<T> object = BLOCKS.register(name, block);
         LaPapeterieMTR.ITEMS.register(name, () -> new BlockItem(object.get(), new Item.Properties()));
         ALL.add(object);

@@ -1,0 +1,67 @@
+{
+ "parts": [
+  {
+   "names": [
+    "body"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "door"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "head"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "end"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "EXTERIOR"
+  },
+  {
+   "names": [
+    "floor"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "type": "FLOOR"
+  },
+  {
+   "names": [
+    "seat"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR"
+  },
+  {
+   "names": [
+    "interior"
+   ],
+   "positionDefinitions": [
+    "main"
+   ],
+   "renderStage": "INTERIOR"
+  }
+ ]
+}

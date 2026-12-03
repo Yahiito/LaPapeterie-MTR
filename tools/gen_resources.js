@@ -18,7 +18,8 @@ const out = {
     textureResource: 'lapapeterie_mtr:models/rail/lp_rails.png',
     repeatInterval: 0.6,
   })),
-  vehicles: JSON.parse(fs.readFileSync(path.join(__dirname, 'out/vehicles.json'), 'utf8')),
+  vehicles: JSON.parse(fs.readFileSync(path.join(__dirname, 'out/vehicles.json'), 'utf8'))
+    .concat(JSON.parse(fs.readFileSync(path.join(__dirname, 'out/tgv_vehicles.json'), 'utf8'))),
 };
 const dir = path.join(__dirname, '../src/main/resources/assets/mtr');
 fs.mkdirSync(dir, { recursive: true });

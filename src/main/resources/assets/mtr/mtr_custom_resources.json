@@ -1877,6 +1877,294 @@
    "hasBarrier2": false,
    "legacyRiderOffset": 0,
    "bveSoundBaseResource": "s700"
+  },
+  {
+   "id": "lp_lgv_argent_motrice_1",
+   "name": "Grande Vitesse Papeterie (argent) - motrice avant",
+   "color": "B8BAC0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_argent",
+    "iso_3166:FR",
+    "type:cab",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_motrice.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_argent.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_motrice_1.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 22,
+   "bogie1Position": -8,
+   "bogie2Position": 8
+  },
+  {
+   "id": "lp_lgv_argent_remorque",
+   "name": "Grande Vitesse Papeterie (argent) - remorque",
+   "color": "B8BAC0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_argent",
+    "iso_3166:FR",
+    "type:trailer",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_remorque.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_argent.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_remorque.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 20,
+   "bogie1Position": -7,
+   "bogie2Position": 7
+  },
+  {
+   "id": "lp_lgv_argent_motrice_2",
+   "name": "Grande Vitesse Papeterie (argent) - motrice arrière",
+   "color": "B8BAC0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_argent",
+    "iso_3166:FR",
+    "type:cab",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_motrice.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_argent.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_motrice_2.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 22,
+   "bogie1Position": -8,
+   "bogie2Position": 8
+  },
+  {
+   "id": "lp_lgv_bleu_motrice_1",
+   "name": "Grande Vitesse Papeterie (bleu et rose) - motrice avant",
+   "color": "00A3E0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_bleu",
+    "iso_3166:FR",
+    "type:cab",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_motrice.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_bleu.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_motrice_1.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 22,
+   "bogie1Position": -8,
+   "bogie2Position": 8
+  },
+  {
+   "id": "lp_lgv_bleu_remorque",
+   "name": "Grande Vitesse Papeterie (bleu et rose) - remorque",
+   "color": "00A3E0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_bleu",
+    "iso_3166:FR",
+    "type:trailer",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_remorque.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_bleu.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_remorque.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": true,
+   "hasGangway2": true,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 20,
+   "bogie1Position": -7,
+   "bogie2Position": 7
+  },
+  {
+   "id": "lp_lgv_bleu_motrice_2",
+   "name": "Grande Vitesse Papeterie (bleu et rose) - motrice arrière",
+   "color": "00A3E0",
+   "transportMode": "TRAIN",
+   "width": 2,
+   "couplingPadding1": 0,
+   "couplingPadding2": 0,
+   "tags": [
+    "family:lp_lgv_bleu",
+    "iso_3166:FR",
+    "type:cab",
+    "doors:2",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "lapapeterie_mtr:models/vehicle/lp_lgv_motrice.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_lgv_bleu.png",
+     "modelPropertiesResource": "lapapeterie_mtr:properties/vehicle/lp_lgv_motrice_2.json",
+     "positionDefinitionsResource": "lapapeterie_mtr:properties/definition/lp_lgv.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "bogie2Models": [
+    {
+     "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+     "textureResource": "mtr:textures/vehicle/bogie_1.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+     "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+    }
+   ],
+   "hasGangway1": false,
+   "hasGangway2": false,
+   "hasBarrier1": true,
+   "hasBarrier2": true,
+   "bveSoundBaseResource": "iet_electric",
+   "length": 22,
+   "bogie1Position": -8,
+   "bogie2Position": 8
   }
  ]
 }
