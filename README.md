@@ -118,4 +118,4 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 - Addon pour [Minecraft Transit Railway](https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway) de Jonathan Ho et ses contributeurs. Mod non affilié à l'équipe MTR. Textures des connecteurs et des rames, et modèles des rames, dérivés de ceux de MTR (licence MIT).
 - Développé par **Yahiito** pour la suite La Papeterie. Tous droits réservés.
 
-> **Réaliste** : textures 512 px faites à l'avance face par face d'après les modèles 3D (matières, relief, contours lissés), dans `lapapeterie_quality/realistic/`.
+> **Réaliste** : textures redessinées de zéro en 512 px (formes, matières et relief dessinés), dans `lapapeterie_quality/realistic/`. Les textures d'atlas des modèles OBJ et les photos sont repeintes zone par zone (contours lisses, matières).
