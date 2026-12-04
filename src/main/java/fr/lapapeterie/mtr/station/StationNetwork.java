@@ -23,7 +23,7 @@ import java.util.function.Supplier;
  *  - annonce a jouer (serveur -> tous les joueurs de la dimension), diffusee par les haut-parleurs de la gare choisie.
  */
 public final class StationNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(LaPapeterieMTR.MOD_ID, "annonces"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -33,23 +33,24 @@ public final class StationNetwork {
         CHANNEL.registerMessage(2, Announce.class, Announce::encode, Announce::decode, Announce::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
-    public record Config(BlockPos pos, String message, int jingle, String station) {
+    public record Config(BlockPos pos, String message, int jingle, String station, String voice) {
         void encode(FriendlyByteBuf buf) {
             buf.writeBlockPos(pos);
             buf.writeUtf(message, 300);
             buf.writeVarInt(jingle);
             buf.writeUtf(station, 100);
+            buf.writeUtf(voice, 64);
         }
 
         static Config decode(FriendlyByteBuf buf) {
-            return new Config(buf.readBlockPos(), buf.readUtf(300), buf.readVarInt(), buf.readUtf(100));
+            return new Config(buf.readBlockPos(), buf.readUtf(300), buf.readVarInt(), buf.readUtf(100), buf.readUtf(64));
         }
 
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> {
                 ServerPlayer player = ctx.get().getSender();
                 if (player == null || player.distanceToSqr(pos.getCenter()) > 64) return;
-                if (player.level().getBlockEntity(pos) instanceof DetectorBlockEntity be) be.setConfig(message, jingle, station);
+                if (player.level().getBlockEntity(pos) instanceof DetectorBlockEntity be) be.setConfig(message, jingle, station, voice);
             });
             ctx.get().setPacketHandled(true);
         }
@@ -73,27 +74,28 @@ public final class StationNetwork {
                 if (now - be.lastAnnounce < 20_000) return;
                 be.lastAnnounce = now;
                 CHANNEL.send(PacketDistributor.DIMENSION.with(() -> player.level().dimension()),
-                        new Announce(pos, be.getMessage(), be.getJingle(), be.getStation()));
+                        new Announce(pos, be.getMessage(), be.getJingle(), be.getStation(), be.getVoice()));
             });
             ctx.get().setPacketHandled(true);
         }
     }
 
-    public record Announce(BlockPos detector, String message, int jingle, String station) {
+    public record Announce(BlockPos detector, String message, int jingle, String station, String voice) {
         void encode(FriendlyByteBuf buf) {
             buf.writeBlockPos(detector);
             buf.writeUtf(message, 300);
             buf.writeVarInt(jingle);
             buf.writeUtf(station, 100);
+            buf.writeUtf(voice, 64);
         }
 
         static Announce decode(FriendlyByteBuf buf) {
-            return new Announce(buf.readBlockPos(), buf.readUtf(300), buf.readVarInt(), buf.readUtf(100));
+            return new Announce(buf.readBlockPos(), buf.readUtf(300), buf.readVarInt(), buf.readUtf(100), buf.readUtf(64));
         }
 
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    fr.lapapeterie.mtr.client.station.Announcer.say(message, jingle, station, detector)));
+                    fr.lapapeterie.mtr.client.station.Announcer.say(message, jingle, station, voice, detector)));
             ctx.get().setPacketHandled(true);
         }
     }

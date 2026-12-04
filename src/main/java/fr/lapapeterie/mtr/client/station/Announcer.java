@@ -32,9 +32,11 @@ public final class Announcer {
         t.setDaemon(true);
         return t;
     });
-    private static Process piper, win;
-    private static BufferedWriter piperIn, winIn;
-    private static BufferedReader piperOut, winOut;
+    private static Process win;
+    private static BufferedWriter winIn;
+    private static BufferedReader winOut;
+    /** Un processus Piper par voix : {Process, entree, sortie}. */
+    private static final java.util.Map<String, Object[]> PIPERS = new java.util.HashMap<>();
     private static boolean piperFailed, winFailed, warned;
     private static Path dir;
     private static int counter;
@@ -50,17 +52,17 @@ public final class Announcer {
     }
 
     /** Annonce recue du serveur : sort des haut-parleurs de la gare choisie ("" = gare du detecteur). */
-    public static void say(String text, int jingle, String station, BlockPos detector) {
-        String target = station.isEmpty() ? StationData.stationName(detector) : station;
+    public static void say(String text, int jingle, String station, String voice, BlockPos detector) {
+        String target = station.isEmpty() && detector != null ? StationData.stationName(detector) : station;
         WORKER.submit(() -> {
             try {
                 if (dir == null) dir = Files.createTempDirectory("lapapeterie_mtr");
                 Path f = dir.resolve("a" + (counter++ % 4) + ".wav");
                 Files.deleteIfExists(f);
-                boolean voice = piperSay(text, f) || winSay(text, f);
+                boolean spoken = piperSay(text, voice, f) || winSay(text, f);
                 if (jingle > 0) play(chime(jingle), target, detector);
-                if (voice) play(Files.readAllBytes(f), target, detector);
-                else if (!warned) {
+                if (spoken) play(Files.readAllBytes(f), target, detector);
+                if (!spoken && !warned) {
                     warned = true;
                     Minecraft.getInstance().execute(() -> {
                         if (Minecraft.getInstance().player != null)
@@ -79,31 +81,46 @@ public final class Announcer {
         return FMLPaths.GAMEDIR.get().resolve("colonylife");
     }
 
-    private static boolean piperSay(String text, Path out) {
+    /** Voix Piper installees (dossier voices de ColonyLife ou de La Papeterie - MTR). */
+    public static java.util.List<String> voices() {
+        java.util.List<String> list = new java.util.ArrayList<>();
+        try (var stream = Files.list(base().resolve("voices"))) {
+            stream.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".onnx"))
+                    .map(n -> n.substring(0, n.length() - 5)).sorted().forEach(list::add);
+        } catch (IOException ignored) {
+        }
+        return list;
+    }
+
+    private static boolean piperSay(String text, String voice, Path out) {
         if (piperFailed) return false;
         try {
-            if (piper == null || !piper.isAlive()) {
-                Path base = base();
-                Path exe = base.resolve("piper/piper.exe"), model = base.resolve("voices/" + VOICE + ".onnx");
-                if (!Files.exists(exe) || !Files.exists(model)) {
+            Path base = base();
+            String model = Files.exists(base.resolve("voices/" + voice + ".onnx")) ? voice : VOICE;
+            Object[] pr = PIPERS.get(model);
+            if (pr == null || !((Process) pr[0]).isAlive()) {
+                Path exe = base.resolve("piper/piper.exe"), onnx = base.resolve("voices/" + model + ".onnx");
+                if (!Files.exists(exe) || !Files.exists(onnx)) {
                     LaPapeterieMTR.LOG.info("Piper absent ({}), voix Windows utilisees", base);
                     piperFailed = true;
                     return false;
                 }
-                piper = new ProcessBuilder(exe.toString(), "-m", model.toString(), "--json-input", "-q",
+                Process p = new ProcessBuilder(exe.toString(), "-m", onnx.toString(), "--json-input", "-q",
                         "--noise_scale", "0.4", "--noise_w", "0.5")
                         .directory(exe.getParent().toFile()).redirectError(ProcessBuilder.Redirect.DISCARD).start();
-                piperIn = new BufferedWriter(new OutputStreamWriter(piper.getOutputStream(), StandardCharsets.UTF_8));
-                piperOut = new BufferedReader(new InputStreamReader(piper.getInputStream(), StandardCharsets.UTF_8));
+                pr = new Object[]{p, new BufferedWriter(new OutputStreamWriter(p.getOutputStream(), StandardCharsets.UTF_8)),
+                        new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))};
+                PIPERS.put(model, pr);
             }
             JsonObject j = new JsonObject();
             j.addProperty("text", text);
             j.addProperty("length_scale", 1.08f);
             j.addProperty("output_file", out.toAbsolutePath().toString());
-            piperIn.write(j.toString());
-            piperIn.newLine();
-            piperIn.flush();
-            piperOut.readLine();
+            BufferedWriter w = (BufferedWriter) pr[1];
+            w.write(j.toString());
+            w.newLine();
+            w.flush();
+            ((BufferedReader) pr[2]).readLine();
             return Files.exists(out) && Files.size(out) > 44;
         } catch (Exception e) {
             LaPapeterieMTR.LOG.warn("Piper en echec", e);
@@ -162,7 +179,8 @@ public final class Announcer {
     }
 
     private static void play(byte[] wav, String station, BlockPos detector) throws Exception {
-        playAt(wav, volume(station, detector));
+        // detector null = ecoute dans l ecran de reglage
+        playAt(wav, detector == null ? 1f : volume(station, detector));
     }
 
     private static void playAt(byte[] wav, float vol) throws Exception {

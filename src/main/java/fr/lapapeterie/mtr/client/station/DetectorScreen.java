@@ -23,6 +23,8 @@ public class DetectorScreen extends Screen {
     private int jingle;
     private final List<String> stations = new ArrayList<>();
     private int station;
+    private final List<String> voices = new ArrayList<>(Announcer.voices());
+    private int voice;
 
     public static void open(BlockPos pos) {
         Minecraft.getInstance().setScreen(new DetectorScreen(pos));
@@ -44,6 +46,13 @@ public class DetectorScreen extends Screen {
         return "Gare : " + (s.isEmpty() ? "celle du détecteur" : s);
     }
 
+    /** fr_FR-siwis-medium -> "Voix : siwis (Piper)". */
+    private String voiceLabel() {
+        String v = voices.get(voice);
+        String[] parts = v.split("-");
+        return "Voix : " + (parts.length >= 2 ? parts[1] : v) + " (Piper)";
+    }
+
     @Override
     protected void init() {
         String text = DetectorBlockEntity.DEFAULT_MESSAGE;
@@ -57,7 +66,9 @@ public class DetectorScreen extends Screen {
                 i = stations.size() - 1;
             }
             station = i;
+            voice = Math.max(0, voices.indexOf(be.getVoice()));
         }
+        if (voices.isEmpty()) voices.add("fr_FR-siwis-medium");
         int x = width / 2 - 160, y = height / 2 - 50;
         message = new EditBox(font, x, y, 320, 20, Component.literal("Phrase"));
         message.setMaxLength(300);
@@ -72,11 +83,17 @@ public class DetectorScreen extends Screen {
             station = (station + 1) % stations.size();
             b.setMessage(Component.literal(stationLabel()));
         }).bounds(x + 165, y + 30, 155, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(voiceLabel()), b -> {
+            voice = (voice + 1) % voices.size();
+            b.setMessage(Component.literal(voiceLabel()));
+        }).bounds(x, y + 54, 210, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Écouter"), b ->
+                Announcer.say(message.getValue(), jingle, "", voices.get(voice), null)).bounds(x + 220, y + 54, 100, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Enregistrer"), b -> {
-            StationNetwork.CHANNEL.sendToServer(new StationNetwork.Config(pos, message.getValue(), jingle, stations.get(station)));
+            StationNetwork.CHANNEL.sendToServer(new StationNetwork.Config(pos, message.getValue(), jingle, stations.get(station), voices.get(voice)));
             onClose();
-        }).bounds(x, y + 70, 155, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Annuler"), b -> onClose()).bounds(x + 165, y + 70, 155, 20).build());
+        }).bounds(x, y + 84, 155, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Annuler"), b -> onClose()).bounds(x + 165, y + 84, 155, 20).build());
         setInitialFocus(message);
     }
 

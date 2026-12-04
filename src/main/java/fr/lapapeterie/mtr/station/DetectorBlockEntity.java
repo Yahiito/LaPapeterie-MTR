@@ -14,6 +14,7 @@ public class DetectorBlockEntity extends BlockEntity {
     private String message = DEFAULT_MESSAGE;
     private int jingle = 1;
     private String station = "";
+    private String voice = "fr_FR-siwis-medium";
     /** Cote serveur : derniere annonce (anti-repetition pendant le passage du train). */
     public long lastAnnounce;
 
@@ -34,7 +35,13 @@ public class DetectorBlockEntity extends BlockEntity {
         return station;
     }
 
-    public void setConfig(String message, int jingle, String station) {
+    /** Modele Piper (dossier voices de ColonyLife). */
+    public String getVoice() {
+        return voice;
+    }
+
+    public void setConfig(String message, int jingle, String station, String voice) {
+        this.voice = voice.replaceAll("[^A-Za-z0-9_\\-]", "");
         this.message = message.length() > 300 ? message.substring(0, 300) : message;
         this.jingle = Math.max(0, Math.min(Jingles.COUNT, jingle));
         this.station = station.length() > 100 ? station.substring(0, 100) : station;
@@ -48,6 +55,7 @@ public class DetectorBlockEntity extends BlockEntity {
         tag.putString("message", message);
         tag.putInt("jingle", jingle);
         tag.putString("station", station);
+        tag.putString("voice", voice);
     }
 
     @Override
@@ -56,6 +64,7 @@ public class DetectorBlockEntity extends BlockEntity {
         if (tag.contains("message")) message = tag.getString("message");
         if (tag.contains("jingle")) jingle = tag.getInt("jingle");
         station = tag.getString("station");
+        if (tag.contains("voice")) voice = tag.getString("voice");
     }
 
     @Override
