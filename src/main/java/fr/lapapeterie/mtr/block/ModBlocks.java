@@ -34,11 +34,11 @@ public final class ModBlocks {
         return v / 16;
     }
 
-    public static final RegistryObject<Block> QUAI_BETON = register("quai_beton", () -> new Block(stone()));
+    public static final RegistryObject<Block> QUAI_BETON = register("quai_beton", () -> new Quai(stone()));
     public static final RegistryObject<Block> QUAI_BORDURE = register("quai_bordure",
-            () -> new StationBlock(stone(), Shapes.block(), false));
+            () -> new QuaiBordure(stone(), Shapes.block(), false));
     public static final RegistryObject<Block> BANDE_EVEIL = register("bande_eveil",
-            () -> new ShapedBlock(stone().noOcclusion(), Shapes.box(0, 0, 0, 1, p(1), 1)));
+            () -> new QuaiBande(stone().noOcclusion(), Shapes.box(0, 0, 0, 1, p(1), 1)));
     public static final RegistryObject<Block> BANC_QUAI = register("banc_quai",
             () -> new StationBlock(metal(), Shapes.or(Shapes.box(0, 0, p(3), 1, p(8.5), p(13)),
                     Shapes.box(0, p(8.5), p(11.5), 1, p(15), p(13.5))), true));
@@ -52,6 +52,19 @@ public final class ModBlocks {
             () -> new StationBlock(metal(), Shapes.box(p(1), p(4), p(7), p(15), 1, p(9)), true));
     public static final RegistryObject<Block> HORLOGE_QUAI = register("horloge_quai",
             () -> new StationBlock(metal(), Shapes.box(p(3), p(1), p(7), p(13), 1, p(9)), true));
+
+    // PlatformHelper : MTR ouvre les portes des trains a cote de ces blocs (comme ses propres quais).
+    static class Quai extends Block implements org.mtr.mod.block.PlatformHelper {
+        Quai(Properties p) { super(p); }
+    }
+
+    static class QuaiBordure extends StationBlock implements org.mtr.mod.block.PlatformHelper {
+        QuaiBordure(Properties p, net.minecraft.world.phys.shapes.VoxelShape s, boolean f) { super(p, s, f); }
+    }
+
+    static class QuaiBande extends ShapedBlock implements org.mtr.mod.block.PlatformHelper {
+        QuaiBande(Properties p, net.minecraft.world.phys.shapes.VoxelShape s) { super(p, s); }
+    }
 
     private ModBlocks() {
     }
