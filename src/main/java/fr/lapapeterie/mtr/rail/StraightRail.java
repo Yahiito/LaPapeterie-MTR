@@ -14,6 +14,15 @@ import org.mtr.core.tool.Vector;
  */
 public final class StraightRail {
 
+    /** Rails par paire de noeuds : les trajets des trains (PathData) reprennent le trace reel au lieu d'un rail MTR par defaut. */
+    public static final java.util.Map<String, Rail> RAILS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static String key(Position a, Position b) {
+        final String sa = a.getX() + "," + a.getY() + "," + a.getZ();
+        final String sb = b.getX() + "," + b.getY() + "," + b.getZ();
+        return sa.compareTo(sb) < 0 ? sa + "|" + sb : sb + "|" + sa;
+    }
+
     /** Marqueur stocke dans la liste des styles du rail (sauvegarde et synchronise par MTR). */
     public static final String TAG = "lapapeterie_straight";
 

@@ -66,6 +66,7 @@ public abstract class RailMixin extends RailSchema implements StraightRail.RailA
     @Inject(method = "writeConnectedRailsCacheFromMap(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;)V", at = @At("TAIL"))
     private void lapapeterie$adaptToNeighbours(Object2ObjectOpenHashMap<?, ?> positionsToRail, CallbackInfo ci) {
         final Rail self = (Rail) (Object) this;
+        StraightRail.RAILS.put(StraightRail.key(position1, position2), self);
         final int slope = StraightRail.slopeOf(self);
         if (slope >= 0) {
             lapapeterie$applySlope(slope);
