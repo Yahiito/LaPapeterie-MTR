@@ -39,15 +39,27 @@ public final class Announcer {
     private static Path dir;
     private static int counter;
 
-    public static void say(String text, BlockPos pos) {
+    /** Ecoute du jingle dans l ecran de reglage. */
+    public static void preview(int jingle) {
+        WORKER.submit(() -> {
+            try {
+                if (jingle > 0) playAt(chime(jingle), 1f);
+            } catch (Exception ignored) {
+            }
+        });
+    }
+
+    /** Annonce recue du serveur : sort des haut-parleurs de la gare choisie ("" = gare du detecteur). */
+    public static void say(String text, int jingle, String station, BlockPos detector) {
+        String target = station.isEmpty() ? StationData.stationName(detector) : station;
         WORKER.submit(() -> {
             try {
                 if (dir == null) dir = Files.createTempDirectory("lapapeterie_mtr");
                 Path f = dir.resolve("a" + (counter++ % 4) + ".wav");
                 Files.deleteIfExists(f);
                 boolean voice = piperSay(text, f) || winSay(text, f);
-                play(chime(), pos);
-                if (voice) play(Files.readAllBytes(f), pos);
+                if (jingle > 0) play(chime(jingle), target, detector);
+                if (voice) play(Files.readAllBytes(f), target, detector);
                 else if (!warned) {
                     warned = true;
                     Minecraft.getInstance().execute(() -> {
@@ -128,10 +140,10 @@ public final class Announcer {
     }
 
     /** Jingle original a quatre notes montantes (do - mi - sol - do), genere a la volee en WAV 16 bits mono. */
-    private static byte[] chime() throws IOException {
+    private static byte[] chime(int jingle) throws IOException {
         int rate = 22050;
-        double[] notes = {523.25, 659.25, 783.99, 1046.5};
-        int noteLen = (int) (rate * 0.32);
+        double[] notes = fr.lapapeterie.mtr.station.Jingles.NOTES[jingle];
+        int noteLen = (int) (rate * fr.lapapeterie.mtr.station.Jingles.NOTE_LENGTH[jingle]);
         short[] pcm = new short[noteLen * notes.length + rate / 4];
         for (int n = 0; n < notes.length; n++) {
             for (int i = 0; i < noteLen * 2 && n * noteLen + i < pcm.length; i++) {
@@ -149,11 +161,14 @@ public final class Announcer {
         return wav.toByteArray();
     }
 
-    private static void play(byte[] wav, BlockPos pos) throws Exception {
+    private static void play(byte[] wav, String station, BlockPos detector) throws Exception {
+        playAt(wav, volume(station, detector));
+    }
+
+    private static void playAt(byte[] wav, float vol) throws Exception {
         try (AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(new ByteArrayInputStream(wav)))) {
             Clip clip = AudioSystem.getClip();
             clip.open(ais);
-            float vol = volume(pos);
             if (vol <= 0.01f) { clip.close(); return; }
             if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
                 FloatControl g = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
@@ -169,11 +184,10 @@ public final class Announcer {
      * Le son sort des haut-parleurs de la meme gare que le detecteur (ou a 64 blocs s il est hors gare) :
      * volume selon le haut-parleur le plus proche du joueur (portee ~20 blocs).
      */
-    private static float volume(BlockPos detector) {
+    private static float volume(String station, BlockPos detector) {
         Minecraft mc = Minecraft.getInstance();
         float master = mc.options.getSoundSourceVolume(SoundSource.BLOCKS) * mc.options.getSoundSourceVolume(SoundSource.MASTER);
         if (mc.player == null) return 0;
-        String station = StationData.stationName(detector);
         double best = 0;
         for (BlockPos sp : fr.lapapeterie.mtr.station.SpeakerBlockEntity.CLIENT_SPEAKERS) {
             boolean same = station != null ? station.equals(StationData.stationName(sp)) : sp.closerThan(detector, 64);

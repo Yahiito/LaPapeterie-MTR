@@ -53,6 +53,7 @@ public final class LaPapeterieMTR {
     public LaPapeterieMTR() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         fr.lapapeterie.mtr.station.StationContent.init();
+        fr.lapapeterie.mtr.station.StationNetwork.register();
         ModBlocks.BLOCKS.register(modBus);
         fr.lapapeterie.mtr.station.StationContent.BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
