@@ -179,15 +179,90 @@ public final class Announcer {
     }
 
     private static void play(byte[] wav, String station, BlockPos detector) throws Exception {
-        // detector null = ecoute dans l ecran de reglage
-        playAt(wav, detector == null ? 1f : volume(station, detector));
+        if (detector == null) {
+            playAt(wav, 1f);
+            return;
+        }
+        // Son 3D, comme les enceintes de La Papeterie - CinemaTV : chaque haut-parleur de la gare a son volume
+        // (distance), son panoramique (gauche/droite selon le regard) et son retard (343 m/s), recalcules en continu.
+        java.util.List<BlockPos> speakers = new java.util.ArrayList<>();
+        for (BlockPos sp : fr.lapapeterie.mtr.station.SpeakerBlockEntity.CLIENT_SPEAKERS) {
+            boolean same = station != null ? station.equals(StationData.stationName(sp)) : sp.closerThan(detector, 64);
+            if (same) speakers.add(sp);
+        }
+        if (speakers.isEmpty()) return;
+        float[] mono;
+        float rate;
+        try (AudioInputStream in = AudioSystem.getAudioInputStream(new BufferedInputStream(new ByteArrayInputStream(wav)))) {
+            AudioFormat target = new AudioFormat(in.getFormat().getSampleRate(), 16, 1, true, false);
+            AudioInputStream pcm = AudioSystem.getAudioInputStream(target, in);
+            byte[] raw = pcm.readAllBytes();
+            rate = target.getSampleRate();
+            mono = new float[raw.length / 2];
+            for (int i = 0; i < mono.length; i++) mono[i] = (short) ((raw[i * 2] & 255) | (raw[i * 2 + 1] << 8)) / 32768f;
+        }
+        AudioFormat out = new AudioFormat(rate, 16, 2, true, false);
+        SourceDataLine line = AudioSystem.getSourceDataLine(out);
+        line.open(out, (int) rate);
+        line.start();
+        int block = (int) (rate / 50); // 20 ms
+        int maxDelay = (int) (rate * 0.25);
+        int total = mono.length + maxDelay;
+        byte[] buf = new byte[block * 4];
+        Minecraft mc = Minecraft.getInstance();
+        for (int off = 0; off < total; off += block) {
+            float master = mc.options.getSoundSourceVolume(SoundSource.BLOCKS) * mc.options.getSoundSourceVolume(SoundSource.MASTER);
+            var player = mc.player;
+            if (player == null) break;
+            var ear = player.getEyePosition();
+            double yaw = Math.toRadians(player.getYRot());
+            double rx = -Math.cos(yaw), rz = -Math.sin(yaw); // vecteur "droite" du joueur
+            int n = speakers.size();
+            float[] gl = new float[n], gr = new float[n];
+            int[] delay = new int[n];
+            float sum = 0;
+            for (int k = 0; k < n; k++) {
+                BlockPos sp = speakers.get(k);
+                double dx = sp.getX() + 0.5 - ear.x, dy = sp.getY() + 0.5 - ear.y, dz = sp.getZ() + 0.5 - ear.z;
+                double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                float g = (float) Math.max(0, Math.min(1, 1.25 - d / 20.0));
+                double len = Math.hypot(dx, dz);
+                double pan = len < 0.5 ? 0 : (dx * rx + dz * rz) / len * 0.8;
+                double angle = (pan + 1) * Math.PI / 4;
+                gl[k] = g * (float) Math.cos(angle);
+                gr[k] = g * (float) Math.sin(angle);
+                delay[k] = (int) Math.min(maxDelay, d / 343.0 * rate);
+                sum += g;
+            }
+            float norm = master / Math.max(1f, sum);
+            int frames = Math.min(block, total - off);
+            for (int i = 0; i < frames; i++) {
+                float l = 0, r = 0;
+                for (int k = 0; k < n; k++) {
+                    int idx = off + i - delay[k];
+                    if (idx < 0 || idx >= mono.length) continue;
+                    l += mono[idx] * gl[k];
+                    r += mono[idx] * gr[k];
+                }
+                short sl = (short) Math.max(-32767, Math.min(32767, l * norm * 32767));
+                short sr = (short) Math.max(-32767, Math.min(32767, r * norm * 32767));
+                buf[i * 4] = (byte) sl; buf[i * 4 + 1] = (byte) (sl >> 8);
+                buf[i * 4 + 2] = (byte) sr; buf[i * 4 + 3] = (byte) (sr >> 8);
+            }
+            line.write(buf, 0, frames * 4);
+        }
+        line.drain();
+        line.close();
     }
 
     private static void playAt(byte[] wav, float vol) throws Exception {
         try (AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(new ByteArrayInputStream(wav)))) {
             Clip clip = AudioSystem.getClip();
             clip.open(ais);
-            if (vol <= 0.01f) { clip.close(); return; }
+            if (vol <= 0.01f) {
+                clip.close();
+                return;
+            }
             if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
                 FloatControl g = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
                 g.setValue(Math.max(g.getMinimum(), Math.min(g.getMaximum(), (float) (20 * Math.log10(vol)))));
@@ -196,24 +271,6 @@ public final class Announcer {
             Thread.sleep(clip.getMicrosecondLength() / 1000 + 150);
             clip.close();
         }
-    }
-
-    /**
-     * Le son sort des haut-parleurs de la meme gare que le detecteur (ou a 64 blocs s il est hors gare) :
-     * volume selon le haut-parleur le plus proche du joueur (portee ~20 blocs).
-     */
-    private static float volume(String station, BlockPos detector) {
-        Minecraft mc = Minecraft.getInstance();
-        float master = mc.options.getSoundSourceVolume(SoundSource.BLOCKS) * mc.options.getSoundSourceVolume(SoundSource.MASTER);
-        if (mc.player == null) return 0;
-        double best = 0;
-        for (BlockPos sp : fr.lapapeterie.mtr.station.SpeakerBlockEntity.CLIENT_SPEAKERS) {
-            boolean same = station != null ? station.equals(StationData.stationName(sp)) : sp.closerThan(detector, 64);
-            if (!same) continue;
-            double d = Math.sqrt(mc.player.distanceToSqr(sp.getX() + 0.5, sp.getY() + 0.5, sp.getZ() + 0.5));
-            best = Math.max(best, Math.min(1, 1.25 - d / 20.0));
-        }
-        return (float) (master * best);
     }
 
     private Announcer() {
