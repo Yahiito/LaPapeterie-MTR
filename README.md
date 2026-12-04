@@ -31,6 +31,7 @@
 
 - **Tout droit** : dans le menu du **Pinceau** de MTR (clic sur un rail), un bouton *Tout droit : Oui / Non*. Le rail devient une ligne parfaitement droite entre ses deux nœuds, même avec un décalage qui ne tombe pas sur les 16 directions de MTR (5 blocs pour 1 sur le côté, 3 pour 1…).
 - **Raccord automatique** : si un autre rail est collé à un bout, le rail « tout droit » part dans son prolongement puis rejoint la ligne en douceur, sans angle. Le raccord se recalcule tout seul quand on ajoute ou retire un rail voisin.
+- **Inclinaison N:1** : dans le même menu, un bouton *Inclinaison* (Libre, Axe, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 8:1, 10:1, 12:1, 16:1). Le rail part et arrive exactement dans cette direction ; si ses nœuds sont alignés sur cette pente, il est parfaitement droit. Tout rail (MTR ou La Papeterie) qui rejoint un nœud incliné s’y raccorde exactement dans la même direction.
 - **Rails rapides** : connecteurs de rail à **350, 400, 500, 600, 800 et 1000 km/h**, en version normale et à sens unique (MTR s’arrête à 300 km/h avec le rail diamant).
 
 - **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
@@ -51,6 +52,8 @@
 1. Prendre le **Pinceau** de MTR et cliquer sur un rail.
 2. Dans le menu, cliquer sur **Tout droit : Non** → le bouton passe à *Oui* et le rail est redressé.
 3. Recliquer pour revenir à la courbe normale de MTR.
+
+**Incliner un rail (8:1, 3:1…)** : Pinceau → clic sur un rail → bouton **Inclinaison** : chaque clic passe au choix suivant et s’applique tout de suite (« Libre » = comportement MTR). Les rails collés à ses nœuds suivent automatiquement.
 
 **Styles de voie** : Pinceau → clic sur un rail → *Styles* : les styles « (La Papeterie) » sont dans la liste.
 

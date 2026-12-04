@@ -61,9 +61,42 @@ public abstract class RailMathMixin implements StraightRail.PathTarget {
     @Unique private double[] lapapeterie$zs;
     @Unique private double[] lapapeterie$cum;
 
+    /** Trace MTR d origine, garde pour pouvoir le remettre quand plus aucun noeud incline n est voisin. */
+    @Unique private double[] lapapeterie$original;
+    @Unique private boolean[] lapapeterie$originalFlags;
+
+    @Unique
+    @Override
+    public boolean lapapeterie$isCustom() {
+        return lapapeterie$original != null;
+    }
+
+    @Unique
+    @Override
+    public void lapapeterie$restore() {
+        final double[] o = lapapeterie$original;
+        if (o == null) {
+            return;
+        }
+        minX = (long) o[0]; minY = (long) o[1]; minZ = (long) o[2]; maxX = (long) o[3]; maxY = (long) o[4]; maxZ = (long) o[5];
+        verticalRadius = o[6]; h1 = o[7]; k1 = o[8]; h2 = o[9]; k2 = o[10]; r1 = o[11]; r2 = o[12];
+        tStart1 = o[13]; tEnd1 = o[14]; tStart2 = o[15]; tEnd2 = o[16];
+        final boolean[] fl = lapapeterie$originalFlags;
+        reverseT1 = fl[0]; reverseT2 = fl[1]; isStraight1 = fl[2]; isStraight2 = fl[3];
+        lapapeterie$xs = null;
+        lapapeterie$zs = null;
+        lapapeterie$cum = null;
+        lapapeterie$original = null;
+    }
+
     @Unique
     @Override
     public void lapapeterie$setPath(Position start, Position end, double t0x, double t0z, double t1x, double t1z, double requestedVerticalRadius) {
+        if (lapapeterie$original == null) {
+            lapapeterie$original = new double[]{minX, minY, minZ, maxX, maxY, maxZ, verticalRadius, h1, k1, h2, k2, r1, r2,
+                    tStart1, tEnd1, tStart2, tEnd2};
+            lapapeterie$originalFlags = new boolean[]{reverseT1, reverseT2, isStraight1, isStraight2};
+        }
         final double x1 = start.getX();
         final double z1 = start.getZ();
         final double x2 = end.getX();

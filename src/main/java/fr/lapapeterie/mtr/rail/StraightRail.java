@@ -28,6 +28,75 @@ public final class StraightRail {
     public interface PathTarget {
         void lapapeterie$setPath(Position start, Position end, double tanStartX, double tanStartZ,
                                  double tanEndX, double tanEndZ, double verticalRadius);
+
+        /** Remet le trace calcule par MTR. */
+        void lapapeterie$restore();
+
+        boolean lapapeterie$isCustom();
+    }
+
+    // ------------------------------------------------------------------ inclinaison N:1
+    /** Marqueur d inclinaison : "lapapeterie_slope_N" = N blocs en avant pour 1 sur le cote (0 = dans l axe). */
+    public static final String SLOPE_PREFIX = "lapapeterie_slope_";
+    public static final String SLOPE_OFF = "lapapeterie_slope_off";
+    /** Choix proposes dans le menu du Pinceau (-1 = libre, comme MTR). */
+    public static final int[] SLOPES = {-1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16};
+
+    /** Inclinaison du rail, ou -1. */
+    public static int slopeOf(Rail rail) {
+        for (String style : rail.getStyles()) {
+            if (style.startsWith(SLOPE_PREFIX) && !style.equals(SLOPE_OFF)) {
+                try {
+                    return Integer.parseInt(style.substring(SLOPE_PREFIX.length()));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return -1;
+    }
+
+    public static String slopeLabel(int n) {
+        return n < 0 ? "Libre" : n == 0 ? "Axe (0°)" : n + ":1";
+    }
+
+    /** Direction N:1 (parmi les 8 possibles) la plus proche du vecteur donne, en vecteur unitaire. */
+    public static double[] slopeDirection(int n, double towardX, double towardZ) {
+        double[][] candidates = n == 0
+                ? new double[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+                : new double[][]{{n, 1}, {n, -1}, {-n, 1}, {-n, -1}, {1, n}, {1, -n}, {-1, n}, {-1, -n}};
+        double[] best = null;
+        double bestDot = -Double.MAX_VALUE;
+        for (double[] c : candidates) {
+            double[] u = normalize(c[0], c[1]);
+            double dot = u[0] * towardX + u[1] * towardZ;
+            if (dot > bestDot) {
+                bestDot = dot;
+                best = u;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Direction imposee par un rail incline colle au noeud, orientee pour entrer dans le rail courant
+     * (dont la corde part du noeud vers {@code intoX, intoZ}), ou null si aucun voisin incline.
+     */
+    public static double[] slopedNeighbourDirection(Iterable<Rail> neighbours, double intoX, double intoZ) {
+        for (Rail neighbour : neighbours) {
+            int n = slopeOf(neighbour);
+            if (n < 0) {
+                continue;
+            }
+            RailAccess access = (RailAccess) (Object) neighbour;
+            Position p1 = access.lapapeterie$position1();
+            Position p2 = access.lapapeterie$position2();
+            double[] d = slopeDirection(n, p2.getX() - p1.getX(), p2.getZ() - p1.getZ());
+            if (d == null) {
+                continue;
+            }
+            return d[0] * intoX + d[1] * intoZ >= 0 ? d : new double[]{-d[0], -d[1]};
+        }
+        return null;
     }
 
     /** Implemente par {@code Rail} via mixin. */

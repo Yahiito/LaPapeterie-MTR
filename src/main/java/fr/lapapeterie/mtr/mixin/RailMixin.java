@@ -48,21 +48,54 @@ public abstract class RailMixin extends RailSchema implements StraightRail.RailA
 
     @Inject(method = "<init>*", at = @At("TAIL"))
     private void lapapeterie$straighten(CallbackInfo ci) {
-        if (styles.contains(StraightRail.TAG)) {
+        final int slope = StraightRail.slopeOf((Rail) (Object) this);
+        if (slope >= 0) {
+            lapapeterie$applySlope(slope);
+        } else if (styles.contains(StraightRail.TAG)) {
             lapapeterie$applyPath(null, null);
         }
     }
 
+    /** Rail incline N:1 : il part et arrive exactement dans la direction N:1 (droit si les noeuds sont alignes). */
+    @Unique
+    private void lapapeterie$applySlope(int slope) {
+        final double[] d = StraightRail.slopeDirection(slope, position2.getX() - position1.getX(), position2.getZ() - position1.getZ());
+        lapapeterie$applyPath(d, d);
+    }
+
     @Inject(method = "writeConnectedRailsCacheFromMap(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;)V", at = @At("TAIL"))
     private void lapapeterie$adaptToNeighbours(Object2ObjectOpenHashMap<?, ?> positionsToRail, CallbackInfo ci) {
-        if (styles.contains(StraightRail.TAG)) {
-            double lineX = position2.getX() - position1.getX();
-            double lineZ = position2.getZ() - position1.getZ();
-            // Au noeud 1, le train arrive du voisin et part vers le noeud 2 ; au noeud 2, il part vers le voisin.
-            double[] in1 = lapapeterie$bestNeighbour(connectedRails1, position1, lineX, lineZ);
-            double[] in2 = lapapeterie$bestNeighbour(connectedRails2, position2, -lineX, -lineZ);
-            lapapeterie$applyPath(in1, in2 == null ? null : new double[]{-in2[0], -in2[1]});
+        final Rail self = (Rail) (Object) this;
+        final int slope = StraightRail.slopeOf(self);
+        if (slope >= 0) {
+            lapapeterie$applySlope(slope);
+            return;
         }
+        final double lineX = position2.getX() - position1.getX();
+        final double lineZ = position2.getZ() - position1.getZ();
+        // Direction imposee par un rail incline colle a chaque noeud (sens noeud 1 -> noeud 2).
+        final double[] slope1 = StraightRail.slopedNeighbourDirection(connectedRails1, lineX, lineZ);
+        final double[] slope2In = StraightRail.slopedNeighbourDirection(connectedRails2, -lineX, -lineZ);
+        final double[] slope2 = neg(slope2In);
+        if (styles.contains(StraightRail.TAG)) {
+            // Au noeud 1, le train arrive du voisin et part vers le noeud 2 ; au noeud 2, il part vers le voisin.
+            double[] in1 = slope1 != null ? slope1 : lapapeterie$bestNeighbour(connectedRails1, position1, lineX, lineZ);
+            double[] in2 = lapapeterie$bestNeighbour(connectedRails2, position2, -lineX, -lineZ);
+            lapapeterie$applyPath(in1, slope2 != null ? slope2 : in2 == null ? null : new double[]{-in2[0], -in2[1]});
+            return;
+        }
+        // Rail MTR normal : on garde son trace, sauf au bout colle a un noeud incline ou il se raccorde exactement.
+        final StraightRail.PathTarget math = (StraightRail.PathTarget) railMath;
+        if (slope1 == null && slope2 == null) {
+            if (math.lapapeterie$isCustom()) {
+                math.lapapeterie$restore();
+            }
+            return;
+        }
+        math.lapapeterie$restore();
+        final double[] own1 = neg(StraightRail.exitDirection(self, position1));
+        final double[] own2 = StraightRail.exitDirection(self, position2);
+        lapapeterie$applyPath(slope1 != null ? slope1 : own1, slope2 != null ? slope2 : own2);
     }
 
     /** Parmi les rails colles au noeud, celui qui prolonge le mieux la direction donnee (aiguillages). */
@@ -113,5 +146,18 @@ public abstract class RailMixin extends RailSchema implements StraightRail.RailA
             newStyles.add(StraightRail.TAG);
         }
         newStyles.remove("lapapeterie_straight_off");
+        // Inclinaison : conservee quand on change de style, sauf si le menu l a changee (marqueur deja present ou "_off").
+        final int slope = StraightRail.slopeOf(rail);
+        boolean hasSlopeMarker = false;
+        for (String style : newStyles) {
+            if (style.startsWith(StraightRail.SLOPE_PREFIX)) {
+                hasSlopeMarker = true;
+                break;
+            }
+        }
+        if (slope >= 0 && !hasSlopeMarker) {
+            newStyles.add(StraightRail.SLOPE_PREFIX + slope);
+        }
+        newStyles.remove(StraightRail.SLOPE_OFF);
     }
 }
