@@ -19,7 +19,8 @@ const out = {
     repeatInterval: 0.6,
   })),
   vehicles: JSON.parse(fs.readFileSync(path.join(__dirname, 'out/vehicles.json'), 'utf8'))
-    .concat(JSON.parse(fs.readFileSync(path.join(__dirname, 'out/tgv_vehicles.json'), 'utf8'))),
+    .concat(JSON.parse(fs.readFileSync(path.join(__dirname, 'out/tgv_vehicles.json'), 'utf8')))
+    .concat(JSON.parse(fs.readFileSync(path.join(__dirname, 'out/a320_vehicles.json'), 'utf8'))), // node tools/gen_a320.js
 };
 const dir = path.join(__dirname, '../src/main/resources/assets/mtr');
 fs.mkdirSync(dir, { recursive: true });

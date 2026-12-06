@@ -23,6 +23,9 @@ public final class StationContent {
 
     public static final RegistryObject<Block> ECRAN_DEPARTS = ModBlocks.register("ecran_departs", () -> new BoardBlock(screen(), false));
     public static final RegistryObject<Block> ECRAN_ARRIVEES = ModBlocks.register("ecran_arrivees", () -> new BoardBlock(screen(), true));
+    public static final RegistryObject<Block> ECRAN_VOLS_DEPARTS = ModBlocks.register("ecran_vols_departs", () -> new BoardBlock(screen(), false, 1));
+    public static final RegistryObject<Block> ECRAN_VOLS_ARRIVEES = ModBlocks.register("ecran_vols_arrivees", () -> new BoardBlock(screen(), true, 1));
+    public static final RegistryObject<Block> ECRAN_PORTE = ModBlocks.register("ecran_porte", () -> new BoardBlock(screen(), false, 2));
     public static final RegistryObject<Block> DETECTEUR_TRAIN = ModBlocks.register("detecteur_train",
             () -> new DetectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5f, 6f).sound(SoundType.METAL)));
 
@@ -31,7 +34,8 @@ public final class StationContent {
     public static final RegistryObject<BlockEntityType<SpeakerBlockEntity>> SPEAKER_BE = BLOCK_ENTITIES.register("haut_parleur",
             () -> BlockEntityType.Builder.of(SpeakerBlockEntity::new, HAUT_PARLEUR.get()).build(null));
     public static final RegistryObject<BlockEntityType<BoardBlockEntity>> BOARD_BE = BLOCK_ENTITIES.register("ecran",
-            () -> BlockEntityType.Builder.of(BoardBlockEntity::new, ECRAN_DEPARTS.get(), ECRAN_ARRIVEES.get()).build(null));
+            () -> BlockEntityType.Builder.of(BoardBlockEntity::new, ECRAN_DEPARTS.get(), ECRAN_ARRIVEES.get(),
+                    ECRAN_VOLS_DEPARTS.get(), ECRAN_VOLS_ARRIVEES.get(), ECRAN_PORTE.get()).build(null));
     public static final RegistryObject<BlockEntityType<DetectorBlockEntity>> DETECTOR_BE = BLOCK_ENTITIES.register("detecteur_train",
             () -> BlockEntityType.Builder.of(DetectorBlockEntity::new, DETECTEUR_TRAIN.get()).build(null));
 

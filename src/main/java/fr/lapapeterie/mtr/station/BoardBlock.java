@@ -28,6 +28,8 @@ import net.minecraftforge.fml.DistExecutor;
  */
 public class BoardBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public final boolean arrivals;
+    /** 0 = gare, 1 = aeroport (vols), 2 = porte d'embarquement. */
+    public final int kind;
     private static final VoxelShape[] SHAPES = {
             Shapes.box(0, 0, 14 / 16d, 1, 1, 1),   // nord : colle au mur sud, face vers le nord
             Shapes.box(0, 0, 0, 2 / 16d, 1, 1),    // est
@@ -36,8 +38,13 @@ public class BoardBlock extends HorizontalDirectionalBlock implements EntityBloc
     };
 
     public BoardBlock(Properties properties, boolean arrivals) {
+        this(properties, arrivals, 0);
+    }
+
+    public BoardBlock(Properties properties, boolean arrivals, int kind) {
         super(properties);
         this.arrivals = arrivals;
+        this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -74,7 +81,7 @@ public class BoardBlock extends HorizontalDirectionalBlock implements EntityBloc
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> fr.lapapeterie.mtr.client.station.BoardScreen.open(pos, arrivals));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> fr.lapapeterie.mtr.client.station.BoardScreen.open(pos, arrivals, kind));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

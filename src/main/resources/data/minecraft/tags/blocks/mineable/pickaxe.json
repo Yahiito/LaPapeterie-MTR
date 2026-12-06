@@ -13,6 +13,9 @@
     "lapapeterie_mtr:composteur",
     "lapapeterie_mtr:panneau_quai",
     "lapapeterie_mtr:panneau_sortie",
-    "lapapeterie_mtr:horloge_quai"
+    "lapapeterie_mtr:horloge_quai",
+    "lapapeterie_mtr:ecran_vols_departs",
+    "lapapeterie_mtr:ecran_vols_arrivees",
+    "lapapeterie_mtr:ecran_porte"
   ]
 }

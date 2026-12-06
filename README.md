@@ -37,10 +37,12 @@
 
 - **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
 - **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie* (livrées originales sur des modèles de MTR), plus la rame à grande vitesse *Grande Vitesse Papeterie* (modèle original, livrées argent/prune et bleu/rose), à choisir dans le dépôt MTR.
-- **Avion A320** : l’Airbus A320 de MTR a ses propres sons de réacteur (accélération et décélération).
+- **Avion A320** : l’Airbus A320 de MTR a ses propres sons de réacteur (accélération et décélération), et une livrée **MineAir France** (compagnie inventée), à choisir dans le dépôt MTR.
 - **Marcher dans les rames** : s’accroupir (Maj) dans un véhicule MTR ne fait plus descendre ; on peut aussi monter en étant accroupi.
 - **Blocs de gare** : quai en béton, bordure de quai (liseré blanc côté voie), bande d’éveil de vigilance, banc, poubelle, composteur, panneau de quai, panneau Sortie, horloge. Le quai en béton, la bordure et la bande d’éveil ouvrent les portes des trains comme les quais MTR.
 - **Écrans de gare** : *Écran des départs* (bleu) et *Écran des arrivées* (vert), 3 blocs de large, à l’heure du jeu. Les trains viennent des horaires MTR de la gare : tous les joueurs voient la même chose. Clic droit = écran détaillé.
+- **Écrans d’aéroport** : *Écran des vols au départ* et *Écran des vols à l’arrivée* (fond noir : heure, vol, destination, porte, statut Embarquement / Dernier appel / Arrivé) et *Écran de porte d’embarquement* (prochain vol du quai le plus proche en grand, heure de départ et vol suivant). La porte est le quai MTR. Clic droit = écran détaillé.
+- **Heure Minecraft** : les écrans donnent l’heure de passage en heure du jeu. La vitesse du jour est mesurée en continu, donc l’heure reste juste avec un mod qui change la durée du jour (Time System Overclock…).
 - **Annonces en gare** : le *Détecteur de train* se pose **sous un rail**, comme l’annonceur de MTR. Quand un train passe dessus, l’annonce (jingle + phrase en voix de synthèse) est envoyée à tous les joueurs et sort des *Haut-parleurs de gare* de la gare choisie. Clic droit avec le **Pinceau** MTR : phrase, jingle (Carillon, Ding-dong, Trois tons, Arpège doux ou aucun), gare de diffusion et voix Piper (celles installées pour La Papeterie - ColonyLife : siwis, tom, upmc…), avec un bouton Écouter. Le son est en 3D comme les enceintes de La Papeterie - CinemaTV : chaque haut-parleur a son volume, son panoramique gauche/droite et son retard selon ta position.
 - **Billets en euros** : au distributeur de billets MTR, la recharge du solde se paie avec l’argent de **La Papeterie - Économie** (1 € = 1 de solde) : compte bancaire si tu as ta carte sur toi, sinon espèces. Les émeraudes ne servent plus.
 
@@ -78,7 +80,7 @@ Aucune commande ni configuration.
 - Un rail « tout droit » porte le marqueur `lapapeterie_straight` dans sa liste de styles : MTR l’enregistre et le synchronise lui-même.
 - Des mixins sur `org.mtr.core.data.Rail` et `RailMath` remplacent son tracé : ligne droite exacte, ou courbe de Bézier tangente au rail voisin quand un rail est collé à un bout (à chaque mise à jour des connexions de MTR, serveur et client).
 - Un mixin ajoute le bouton au menu du Pinceau (`RailModifierScreen`).
-- Styles de voie et rames : fichier `assets/mtr/mtr_custom_resources.json`, que MTR fusionne avec le sien. Générés par `tools/gen_rails.js`, `tools/gen_vehicles.js <assets/mtr extrait du jar MTR>` puis `tools/gen_resources.js`. Les logos de marques réelles sont effacés des livrées.
+- Styles de voie et rames : fichier `assets/mtr/mtr_custom_resources.json`, que MTR fusionne avec le sien. Générés par `tools/gen_rails.js`, `tools/gen_vehicles.js <assets/mtr extrait du jar MTR>`, `tools/gen_a320.js <assets/mtr>` puis `tools/gen_resources.js`. Les logos de marques réelles sont effacés des livrées.
 - Blocs de gare : `tools/gen_blocks.js` (textures, modèles, blockstates, loot tables).
 - Billets : mixins sur `PacketAddBalance` (paiement via `EconomyAPI` / `CashHelper`) et `TicketMachineScreen` (prix en euros).
 - Les textures des connecteurs rapides sont celles du connecteur diamant de MTR, recolorées par `tools/gen_textures.js`.

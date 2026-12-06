@@ -34,5 +34,8 @@
   "subtitles.lapapeterie_mtr.aircraft_a320_engine": "Réacteur d’Airbus A320",
   "subtitles.lapapeterie_mtr.aircraft_a320_takeoff": "Décollage d’Airbus A320",
   "subtitles.mtr.lapapeterie_a320_acceleration_0a": "Réacteur d’Airbus A320",
-  "subtitles.mtr.lapapeterie_a320_deceleration_0a": "Réacteur d’Airbus A320"
+  "subtitles.mtr.lapapeterie_a320_deceleration_0a": "Réacteur d’Airbus A320",
+  "block.lapapeterie_mtr.ecran_vols_departs": "Écran des vols au départ",
+  "block.lapapeterie_mtr.ecran_vols_arrivees": "Écran des vols à l’arrivée",
+  "block.lapapeterie_mtr.ecran_porte": "Écran de porte d’embarquement"
 }

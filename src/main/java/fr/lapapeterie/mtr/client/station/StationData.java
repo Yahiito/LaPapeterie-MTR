@@ -23,7 +23,7 @@ public final class StationData {
                       boolean atPlatform, boolean realtime, boolean terminating, long departure) {
         /** Heure du jeu a laquelle passe le train (comme le telephone). */
         public String clock() {
-            return gameClock((time - now()) / 50, false);
+            return gameClock(Math.round((time - now()) * ticksPerMilli()), false);
         }
     }
 
@@ -41,6 +41,25 @@ public final class StationData {
         if (!seconds) return String.format("%02dh%02d", h, m);
         int sec = (int) (inDay % 1000 * 3600 / 1000 % 60);
         return String.format("%02d:%02d:%02d", h, m, sec);
+    }
+
+    private static long sampleMs = -1, sampleTicks;
+    private static double rate = 1 / 50.0;
+
+    /** Vitesse reelle du jour (ticks par ms) : 1/50 en vanilla, autre chose avec TSO. Mesuree sur ~30 s. */
+    public static double ticksPerMilli() {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level == null) return rate;
+        long ms = System.currentTimeMillis(), ticks = level.getDayTime(), dt = ticks - sampleTicks, dms = ms - sampleMs;
+        if (sampleMs < 0 || dt < 0 || dms > 120_000 || dt > dms) { // debut, /time set ou pause : on repart
+            sampleMs = ms;
+            sampleTicks = ticks;
+        } else if (dms >= 30_000) {
+            rate = rate * 0.5 + dt / (double) dms * 0.5;
+            sampleMs = ms;
+            sampleTicks = ticks;
+        }
+        return rate;
     }
 
     public static long now() {

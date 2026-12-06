@@ -30,5 +30,8 @@
   "block.lapapeterie_mtr.ecran_departs": "Departures board",
   "block.lapapeterie_mtr.ecran_arrivees": "Arrivals board",
   "block.lapapeterie_mtr.detecteur_train": "Train detector (announcements)",
-  "block.lapapeterie_mtr.haut_parleur": "Station loudspeaker"
+  "block.lapapeterie_mtr.haut_parleur": "Station loudspeaker",
+  "block.lapapeterie_mtr.ecran_vols_departs": "Flight departures board",
+  "block.lapapeterie_mtr.ecran_vols_arrivees": "Flight arrivals board",
+  "block.lapapeterie_mtr.ecran_porte": "Boarding gate screen"
 }

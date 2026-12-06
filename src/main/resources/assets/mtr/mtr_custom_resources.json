@@ -2199,6 +2199,41 @@
    "legacySpeedSoundBaseResource": "lapapeterie_a320",
    "legacySpeedSoundCount": 1,
    "legacyConstantPlaybackSpeed": false
+  },
+  {
+   "id": "lp_a320_mineair",
+   "name": "Airbus A320 (MineAir France)",
+   "color": "1B2A6B",
+   "transportMode": "AIRPLANE",
+   "width": 2,
+   "wikipediaArticle": "Airbus_A320_family",
+   "tags": [
+    "family:A320",
+    "brand:None",
+    "mod:lapapeterie_mtr"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/a320.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_a320_mineair.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/a320.json",
+     "positionDefinitionsResource": "mtr:properties/definition/a320.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/a320.bbmodel",
+     "textureResource": "lapapeterie_mtr:textures/vehicle/lp_a320_mineair.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/a320_landing_gear.json",
+     "positionDefinitionsResource": "mtr:properties/definition/a320.json"
+    }
+   ],
+   "length": 30,
+   "bogie1Position": -14.25,
+   "bogie2Position": -2,
+   "legacySpeedSoundBaseResource": "lapapeterie_a320",
+   "legacySpeedSoundCount": 1,
+   "legacyConstantPlaybackSpeed": false
   }
  ]
 }
