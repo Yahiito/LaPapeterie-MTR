@@ -4,6 +4,7 @@
 
 **Addon pour Minecraft Transit Railway : rails « tout droit » réglables au Pinceau, rails jusqu’à 1000 km/h, nouveaux styles de voie, rames, blocs de gare et billets payés en euros avec La Papeterie - Économie.**
 
+![Version](https://img.shields.io/badge/version-1.2.3-1F3E8C)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
 ![Java](https://img.shields.io/badge/Java-17-007396)
@@ -36,6 +37,8 @@
 
 - **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
 - **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie* (livrées originales sur des modèles de MTR), plus la rame à grande vitesse *Grande Vitesse Papeterie* (modèle original, livrées argent/prune et bleu/rose), à choisir dans le dépôt MTR.
+- **Avion A320** : l’Airbus A320 de MTR a ses propres sons de réacteur (accélération et décélération).
+- **Marcher dans les rames** : s’accroupir (Maj) dans un véhicule MTR ne fait plus descendre ; on peut aussi monter en étant accroupi.
 - **Blocs de gare** : quai en béton, bordure de quai (liseré blanc côté voie), bande d’éveil de vigilance, banc, poubelle, composteur, panneau de quai, panneau Sortie, horloge. Le quai en béton, la bordure et la bande d’éveil ouvrent les portes des trains comme les quais MTR.
 - **Écrans de gare** : *Écran des départs* (bleu) et *Écran des arrivées* (vert), 3 blocs de large, à l’heure du jeu. Les trains viennent des horaires MTR de la gare : tous les joueurs voient la même chose. Clic droit = écran détaillé.
 - **Annonces en gare** : le *Détecteur de train* se pose **sous un rail**, comme l’annonceur de MTR. Quand un train passe dessus, l’annonce (jingle + phrase en voix de synthèse) est envoyée à tous les joueurs et sort des *Haut-parleurs de gare* de la gare choisie. Clic droit avec le **Pinceau** MTR : phrase, jingle (Carillon, Ding-dong, Trois tons, Arpège doux ou aucun), gare de diffusion et voix Piper (celles installées pour La Papeterie - ColonyLife : siwis, tom, upmc…), avec un bouton Écouter. Le son est en 3D comme les enceintes de La Papeterie - CinemaTV : chaque haut-parleur a son volume, son panoramique gauche/droite et son retard selon ta position.

@@ -30,5 +30,9 @@
   "block.lapapeterie_mtr.ecran_departs": "Écran des départs",
   "block.lapapeterie_mtr.ecran_arrivees": "Écran des arrivées",
   "block.lapapeterie_mtr.detecteur_train": "Détecteur de train (annonces)",
-  "block.lapapeterie_mtr.haut_parleur": "Haut-parleur de gare"
+  "block.lapapeterie_mtr.haut_parleur": "Haut-parleur de gare",
+  "subtitles.lapapeterie_mtr.aircraft_a320_engine": "Réacteur d’Airbus A320",
+  "subtitles.lapapeterie_mtr.aircraft_a320_takeoff": "Décollage d’Airbus A320",
+  "subtitles.mtr.lapapeterie_a320_acceleration_0a": "Réacteur d’Airbus A320",
+  "subtitles.mtr.lapapeterie_a320_deceleration_0a": "Réacteur d’Airbus A320"
 }

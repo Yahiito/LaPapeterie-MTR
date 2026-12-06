@@ -1,0 +1,18 @@
+{
+  "lapapeterie_a320_acceleration_0a": {
+    "sounds": [
+      {
+        "name": "mtr:lapapeterie_a320_acceleration_0a",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "lapapeterie_a320_deceleration_0a": {
+    "sounds": [
+      {
+        "name": "mtr:lapapeterie_a320_deceleration_0a",
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

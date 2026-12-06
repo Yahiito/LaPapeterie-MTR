@@ -2165,6 +2165,40 @@
    "length": 22,
    "bogie1Position": -8,
    "bogie2Position": 8
+  },
+  {
+   "id": "a320",
+   "name": "Airbus A320",
+   "color": "CCCCCC",
+   "transportMode": "AIRPLANE",
+   "width": 2,
+   "wikipediaArticle": "Airbus_A320_family",
+   "tags": [
+    "family:A320",
+    "brand:None"
+   ],
+   "models": [
+    {
+     "modelResource": "mtr:models/vehicle/a320.bbmodel",
+     "textureResource": "mtr:textures/vehicle/a320.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/a320.json",
+     "positionDefinitionsResource": "mtr:properties/definition/a320.json"
+    }
+   ],
+   "bogie1Models": [
+    {
+     "modelResource": "mtr:models/vehicle/a320.bbmodel",
+     "textureResource": "mtr:textures/vehicle/a320.png",
+     "modelPropertiesResource": "mtr:properties/vehicle/a320_landing_gear.json",
+     "positionDefinitionsResource": "mtr:properties/definition/a320.json"
+    }
+   ],
+   "length": 30,
+   "bogie1Position": -14.25,
+   "bogie2Position": -2,
+   "legacySpeedSoundBaseResource": "lapapeterie_a320",
+   "legacySpeedSoundCount": 1,
+   "legacyConstantPlaybackSpeed": false
   }
  ]
 }
