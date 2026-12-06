@@ -30,20 +30,30 @@
 
 ## ✨ Fonctionnalités
 
+### 🛤️ Rails et voies
+
 - **Tout droit** : dans le menu du **Pinceau** de MTR (clic sur un rail), un bouton *Tout droit : Oui / Non*. Le rail devient une ligne parfaitement droite entre ses deux nœuds, même avec un décalage qui ne tombe pas sur les 16 directions de MTR (5 blocs pour 1 sur le côté, 3 pour 1…).
 - **Raccord automatique** : si un autre rail est collé à un bout, le rail « tout droit » part dans son prolongement puis rejoint la ligne en douceur, sans angle. Le raccord se recalcule tout seul quand on ajoute ou retire un rail voisin.
 - **Inclinaison N:1** : dans le même menu, un bouton *Inclinaison* (Libre, Axe, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 8:1, 10:1, 12:1, 16:1). Le rail part et arrive exactement dans cette direction ; si ses nœuds sont alignés sur cette pente, il est parfaitement droit. Tout rail (MTR ou La Papeterie) qui rejoint un nœud incliné s’y raccorde exactement dans la même direction. Les trains suivent ce tracé réel (pas la courbe MTR d’origine).
 - **Rails rapides** : connecteurs de rail à **350, 400, 500, 600, 800 et 1000 km/h**, en version normale et à sens unique (MTR s’arrête à 300 km/h avec le rail diamant).
-
 - **Styles de voie** (menu *Styles* du Pinceau) : traverses béton, traverses bois, ballast + béton, ballast + bois, tram dans la chaussée, tram engazonné, dalle béton de métro.
+
+### 🚆 Véhicules
+
 - **Rames** : *Métro Papeterie*, *TER Papeterie*, *Intercité Papeterie* (électrique et diesel) et *Tram Papeterie* (livrées originales sur des modèles de MTR), plus la rame à grande vitesse *Grande Vitesse Papeterie* (modèle original, livrées argent/prune et bleu/rose), à choisir dans le dépôt MTR.
 - **Avion A320** : l’Airbus A320 de MTR a ses propres sons de réacteur (accélération et décélération), et une livrée **MineAir France** (compagnie inventée), à choisir dans le dépôt MTR.
 - **Marcher dans les rames** : s’accroupir (Maj) dans un véhicule MTR ne fait plus descendre ; on peut aussi monter en étant accroupi.
+
+### 🚉 Gares et aéroports
+
 - **Blocs de gare** : quai en béton, bordure de quai (liseré blanc côté voie), bande d’éveil de vigilance, banc, poubelle, composteur, panneau de quai, panneau Sortie, horloge. Le quai en béton, la bordure et la bande d’éveil ouvrent les portes des trains comme les quais MTR.
 - **Écrans de gare** : *Écran des départs* (bleu) et *Écran des arrivées* (vert), 3 blocs de large, à l’heure du jeu. Les trains viennent des horaires MTR de la gare : tous les joueurs voient la même chose. Clic droit = écran détaillé.
 - **Écrans d’aéroport** : *Écran des vols au départ* et *Écran des vols à l’arrivée* (fond noir : heure, vol, destination, porte, statut Embarquement / Dernier appel / Arrivé) et *Écran de porte d’embarquement* (prochain vol du quai le plus proche en grand, heure de départ et vol suivant). La porte est le quai MTR. Clic droit = écran détaillé.
 - **Heure Minecraft** : les écrans donnent l’heure de passage en heure du jeu. La vitesse du jour est mesurée en continu, donc l’heure reste juste avec un mod qui change la durée du jour (Time System Overclock…).
 - **Annonces en gare** : le *Détecteur de train* se pose **sous un rail**, comme l’annonceur de MTR. Quand un train passe dessus, l’annonce (jingle + phrase en voix de synthèse) est envoyée à tous les joueurs et sort des *Haut-parleurs de gare* de la gare choisie. Clic droit avec le **Pinceau** MTR : phrase, jingle (Carillon, Ding-dong, Trois tons, Arpège doux ou aucun), gare de diffusion et voix Piper (celles installées pour La Papeterie - ColonyLife : siwis, tom, upmc…), avec un bouton Écouter. Le son est en 3D comme les enceintes de La Papeterie - CinemaTV : chaque haut-parleur a son volume, son panoramique gauche/droite et son retard selon ta position.
+
+### 💶 Billets
+
 - **Billets en euros** : au distributeur de billets MTR, la recharge du solde se paie avec l’argent de **La Papeterie - Économie** (1 € = 1 de solde) : compte bancaire si tu as ta carte sur toi, sinon espèces. Les émeraudes ne servent plus.
 
 ## 📦 Installation
@@ -118,6 +128,7 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 | [La Papeterie - NoCraft](https://github.com/Yahiito/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
 | [La Papeterie - PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Bready | Création et personnalisation du personnage (taille, carrure, tête, couleur, nom RP). |
 | [La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
+| [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
 | [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
 | [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 
