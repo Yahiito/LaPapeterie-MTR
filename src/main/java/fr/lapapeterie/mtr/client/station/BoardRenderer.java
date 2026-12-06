@@ -52,10 +52,9 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
     /** Ecran d'aeroport : fond noir, vols, porte = quai MTR. */
     private static void drawFlights(PoseStack pose, MultiBufferSource buffers, Font font, net.minecraft.core.BlockPos pos, boolean arrivals, int light) {
         Matrix4f m = pose.last().pose();
-        VertexConsumer vc = buffers.getBuffer(RenderType.textBackground());
-        rect(vc, m, -4, -4, W + 4, H + 4, 0xFF3A3D42, light, -0.6f);
-        rect(vc, m, 0, 0, W, H, NIGHT, light, -0.4f);
-        rect(vc, m, 0, 0, W, HEADER - 2, arrivals ? 0xFF1F5E3A : 0xFF1C3F7A, light, -0.3f);
+        rect(buffers, m, -4, -4, W + 4, H + 4, 0xFF3A3D42, light, -0.6f);
+        rect(buffers, m, 0, 0, W, H, NIGHT, light, -0.4f);
+        rect(buffers, m, 0, 0, W, HEADER - 2, arrivals ? 0xFF1F5E3A : 0xFF1C3F7A, light, -0.3f);
         String station = StationData.stationName(pos);
         List<StationData.Row> rows = station == null ? List.of() : StationData.rows(pos, arrivals);
         text(font, pose, buffers, arrivals ? "✈ Arrivées" : "✈ Départs", 4, 5, WHITE, light, 1.2f);
@@ -73,7 +72,7 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
         for (int i = 0; i < Math.min(ROWS - 1, rows.size()); i++) {
             StationData.Row r = rows.get(i);
             int y = HEADER + 10 + i * ROW_H + 3;
-            if (i % 2 == 1) rect(vc, m, 0, y - 3, W, y + ROW_H - 3, 0xFF15181D, light, -0.2f);
+            if (i % 2 == 1) rect(buffers, m, 0, y - 3, W, y + ROW_H - 3, 0xFF15181D, light, -0.2f);
             text(font, pose, buffers, r.clock(), 4, y, AMBER, light, 1f);
             text(font, pose, buffers, cut(font, r.line(), 48), 38, y, WHITE, light, 1f);
             text(font, pose, buffers, cut(font, r.destination(), 70), 88, y, WHITE, light, 1f);
@@ -86,10 +85,9 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
     /** Ecran de porte : le prochain vol du quai le plus proche, en grand. */
     private static void drawGate(PoseStack pose, MultiBufferSource buffers, Font font, net.minecraft.core.BlockPos pos, int light) {
         Matrix4f m = pose.last().pose();
-        VertexConsumer vc = buffers.getBuffer(RenderType.textBackground());
-        rect(vc, m, -4, -4, W + 4, H + 4, 0xFF3A3D42, light, -0.6f);
-        rect(vc, m, 0, 0, W, H, NIGHT, light, -0.4f);
-        rect(vc, m, 0, 0, W, HEADER - 2, 0xFF1C3F7A, light, -0.3f);
+        rect(buffers, m, -4, -4, W + 4, H + 4, 0xFF3A3D42, light, -0.6f);
+        rect(buffers, m, 0, 0, W, H, NIGHT, light, -0.4f);
+        rect(buffers, m, 0, 0, W, HEADER - 2, 0xFF1C3F7A, light, -0.3f);
         List<StationData.Row> rows = StationData.platformRows(pos);
         StationData.Row r = rows.stream().filter(x -> !x.terminating()).findFirst().orElse(null);
         String gate = r == null ? "" : r.platform();
@@ -100,7 +98,7 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
             text(font, pose, buffers, "Aucun vol à cette porte", 8, HEADER + 10, WHITE, light, 1.2f);
             return;
         }
-        rect(vc, m, 6, HEADER + 8, 10, HEADER + 34, 0xFF000000 | r.lineColor(), light, -0.1f);
+        rect(buffers, m, 6, HEADER + 8, 10, HEADER + 34, 0xFF000000 | r.lineColor(), light, -0.1f);
         text(font, pose, buffers, cut(font, r.line(), 140), 16, HEADER + 8, AMBER, light, 1.4f);
         text(font, pose, buffers, cut(font, r.destination(), 150), 16, HEADER + 24, WHITE, light, 1.6f);
         text(font, pose, buffers, "Départ", 6, HEADER + 52, GREY, light, 1f);
@@ -129,16 +127,15 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
 
     public static void draw(PoseStack pose, MultiBufferSource buffers, Font font, net.minecraft.core.BlockPos pos, boolean arrivals, int light) {
         Matrix4f m = pose.last().pose();
-        VertexConsumer vc = buffers.getBuffer(RenderType.textBackground());
         int base = arrivals ? GREEN : BLUE, alt = arrivals ? GREEN2 : BLUE2;
-        rect(vc, m, -4, -4, W + 4, H + 4, 0xFF202226, light, -0.6f);       // cadre
-        rect(vc, m, 0, 0, W, H, base, light, -0.4f);
+        rect(buffers, m, -4, -4, W + 4, H + 4, 0xFF202226, light, -0.6f);       // cadre
+        rect(buffers, m, 0, 0, W, H, base, light, -0.4f);
         String station = StationData.stationName(pos);
         List<StationData.Row> rows = station == null ? List.of() : StationData.rows(pos, arrivals);
         long blink = System.currentTimeMillis() / 600 % 2;
         for (int i = 0; i < ROWS; i++) {
             int y = HEADER + i * ROW_H;
-            if (i % 2 == 1) rect(vc, m, 0, y, W, y + ROW_H, alt, light, -0.2f);
+            if (i % 2 == 1) rect(buffers, m, 0, y, W, y + ROW_H, alt, light, -0.2f);
         }
         text(font, pose, buffers, arrivals ? "Arrivées" : "Départs", 4, 5, YELLOW, light, 1.2f);
         String clock = StationData.gameClock(0, false);
@@ -153,12 +150,12 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
             StationData.Row r = rows.get(i);
             int y = HEADER + i * ROW_H + 3;
             text(font, pose, buffers, r.clock(), 4, y, YELLOW, light, 1f);
-            rect(vc, m, 38, y - 1, 41, y + 9, 0xFF000000 | r.lineColor(), light, -0.1f);
+            rect(buffers, m, 38, y - 1, 41, y + 9, 0xFF000000 | r.lineColor(), light, -0.1f);
             text(font, pose, buffers, cut(font, r.line(), 40), 44, y, WHITE, light, 1f);
             text(font, pose, buffers, cut(font, r.destination(), 100), 88, y, WHITE, light, 1f);
             String state = state(r, arrivals);
             if (!state.isEmpty() && (r.secondsLeft() > 60 || blink == 0)) text(font, pose, buffers, state, 192 - font.width(state), y, YELLOW, light, 1f);
-            rect(vc, m, W - 20, y - 2, W - 3, y + 10, WHITE, light, -0.1f);
+            rect(buffers, m, W - 20, y - 2, W - 3, y + 10, WHITE, light, -0.1f);
             String voie = cut(font, r.platform(), 16);
             text(font, pose, buffers, voie, W - 11.5f - font.width(voie) / 2f, y, base, light, 1f);
         }
@@ -175,7 +172,9 @@ public class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
         return font.width(s) <= width ? s : font.plainSubstrByWidth(s, width - font.width("…")) + "…";
     }
 
-    private static void rect(VertexConsumer vc, Matrix4f m, float x0, float y0, float x1, float y1, int argb, int light, float back) {
+    private static void rect(MultiBufferSource buffers, Matrix4f m, float x0, float y0, float x1, float y1, int argb, int light, float back) {
+        // buffer repris a chaque fois : le texte dessine entre deux rectangles peut le changer
+        VertexConsumer vc = buffers.getBuffer(RenderType.textBackground());
         int a = argb >>> 24, r = argb >> 16 & 255, g = argb >> 8 & 255, b = argb & 255;
         vc.vertex(m, x0, y0, back).color(r, g, b, a).uv2(light).endVertex();
         vc.vertex(m, x0, y1, back).color(r, g, b, a).uv2(light).endVertex();
