@@ -1,0 +1,22 @@
+{
+  "aircraft_a320_engine": {
+    "sounds": [
+      {
+        "name": "lapapeterie_mtr:aircraft/a320_engine",
+        "stream": true,
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.lapapeterie_mtr.aircraft_a320_engine"
+  },
+  "aircraft_a320_takeoff": {
+    "sounds": [
+      {
+        "name": "lapapeterie_mtr:aircraft/a320_takeoff",
+        "stream": true,
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.lapapeterie_mtr.aircraft_a320_takeoff"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "lapapeterie_mtr:block/detecteur_side",
+    "top": "lapapeterie_mtr:block/detecteur_top",
+    "bottom": "lapapeterie_mtr:block/detecteur_top"
+  }
+}

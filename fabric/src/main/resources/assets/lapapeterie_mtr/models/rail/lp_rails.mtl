@@ -1,0 +1,3 @@
+newmtl lp_rails
+Kd 1 1 1
+map_Kd lp_rails.png

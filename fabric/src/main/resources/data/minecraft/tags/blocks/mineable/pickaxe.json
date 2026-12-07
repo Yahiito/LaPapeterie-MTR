@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "lapapeterie_mtr:haut_parleur",
+    "lapapeterie_mtr:ecran_departs",
+    "lapapeterie_mtr:ecran_arrivees",
+    "lapapeterie_mtr:detecteur_train",
+    "lapapeterie_mtr:quai_beton",
+    "lapapeterie_mtr:quai_bordure",
+    "lapapeterie_mtr:bande_eveil",
+    "lapapeterie_mtr:banc_quai",
+    "lapapeterie_mtr:poubelle_quai",
+    "lapapeterie_mtr:composteur",
+    "lapapeterie_mtr:panneau_quai",
+    "lapapeterie_mtr:panneau_sortie",
+    "lapapeterie_mtr:horloge_quai",
+    "lapapeterie_mtr:ecran_vols_departs",
+    "lapapeterie_mtr:ecran_vols_arrivees",
+    "lapapeterie_mtr:ecran_porte"
+  ]
+}

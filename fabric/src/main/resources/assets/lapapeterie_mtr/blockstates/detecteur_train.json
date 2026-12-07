@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "lapapeterie_mtr:block/detecteur_train"
+    }
+  }
+}

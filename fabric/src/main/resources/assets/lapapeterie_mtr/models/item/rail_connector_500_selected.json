@@ -1,0 +1,4 @@
+{
+  "parent": "item/generated",
+  "textures": { "layer0": "lapapeterie_mtr:item/rail_connector_500", "layer1": "mtr:item/rail_connector_selected" }
+}

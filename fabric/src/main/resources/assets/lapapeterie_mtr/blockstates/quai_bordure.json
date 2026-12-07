@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lapapeterie_mtr:block/quai_bordure"
+    },
+    "facing=east": {
+      "model": "lapapeterie_mtr:block/quai_bordure",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lapapeterie_mtr:block/quai_bordure",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lapapeterie_mtr:block/quai_bordure",
+      "y": 270
+    }
+  }
+}
