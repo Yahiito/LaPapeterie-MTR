@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lapapeterie_mtr:block/potelet"
+    },
+    "facing=east": {
+      "model": "lapapeterie_mtr:block/potelet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lapapeterie_mtr:block/potelet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lapapeterie_mtr:block/potelet",
+      "y": 270
+    }
+  }
+}

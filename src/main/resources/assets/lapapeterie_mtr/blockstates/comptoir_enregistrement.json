@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lapapeterie_mtr:block/comptoir_enregistrement"
+    },
+    "facing=east": {
+      "model": "lapapeterie_mtr:block/comptoir_enregistrement",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lapapeterie_mtr:block/comptoir_enregistrement",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lapapeterie_mtr:block/comptoir_enregistrement",
+      "y": 270
+    }
+  }
+}

@@ -17,6 +17,9 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(fr.lapapeterie.mtr.station.StationContent.BOARD_BE.get(), fr.lapapeterie.mtr.client.station.BoardRenderer::new);
+        event.registerBlockEntityRenderer(fr.lapapeterie.mtr.station.StationContent.LABEL_BE.get(), fr.lapapeterie.mtr.client.deco.DecoRenderers.Label::new);
+        event.registerBlockEntityRenderer(fr.lapapeterie.mtr.station.StationContent.CLOCK_BE.get(), fr.lapapeterie.mtr.client.deco.DecoRenderers.Clock::new);
+        event.registerEntityRenderer(fr.lapapeterie.mtr.station.StationContent.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     @SubscribeEvent

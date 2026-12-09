@@ -20,6 +20,12 @@ public final class StationClient {
         ClientPlayNetworking.send(StationNetwork.CONFIG, b);
     }
 
+    public static void label(fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit e) {
+        var b = StationNetwork.buf();
+        e.encode(b);
+        ClientPlayNetworking.send(StationNetwork.LABEL, b);
+    }
+
     public static void trigger(StationNetwork.Trigger t) {
         var b = StationNetwork.buf();
         t.encode(b);

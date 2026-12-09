@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lapapeterie_mtr:block/sieges_attente"
+    },
+    "facing=east": {
+      "model": "lapapeterie_mtr:block/sieges_attente",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lapapeterie_mtr:block/sieges_attente",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lapapeterie_mtr:block/sieges_attente",
+      "y": 270
+    }
+  }
+}

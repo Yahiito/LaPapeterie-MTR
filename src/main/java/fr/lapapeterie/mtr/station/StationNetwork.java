@@ -23,7 +23,7 @@ import java.util.function.Supplier;
  *  - annonce a jouer (serveur -> tous les joueurs de la dimension), diffusee par les haut-parleurs de la gare choisie.
  */
 public final class StationNetwork {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(LaPapeterieMTR.MOD_ID, "annonces"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -31,6 +31,11 @@ public final class StationNetwork {
         CHANNEL.registerMessage(0, Config.class, Config::encode, Config::decode, Config::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(1, Trigger.class, Trigger::encode, Trigger::decode, Trigger::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(2, Announce.class, Announce::encode, Announce::decode, Announce::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(3, fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit.class, fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit::encode,
+                fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit::decode, (m, ctx) -> {
+                    ctx.get().enqueueWork(() -> m.handle(ctx.get().getSender()));
+                    ctx.get().setPacketHandled(true);
+                }, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public record Config(BlockPos pos, String message, int jingle, String station, String voice) {

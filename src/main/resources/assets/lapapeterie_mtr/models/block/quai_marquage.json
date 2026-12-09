@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "lapapeterie_mtr:block/quai_beton",
+    "up": "lapapeterie_mtr:block/quai_marquage",
+    "down": "lapapeterie_mtr:block/quai_beton",
+    "north": "lapapeterie_mtr:block/quai_beton",
+    "south": "lapapeterie_mtr:block/quai_beton",
+    "east": "lapapeterie_mtr:block/quai_beton",
+    "west": "lapapeterie_mtr:block/quai_beton"
+  }
+}

@@ -14,8 +14,17 @@
     "lapapeterie_mtr:panneau_quai",
     "lapapeterie_mtr:panneau_sortie",
     "lapapeterie_mtr:horloge_quai",
-    "lapapeterie_mtr:ecran_vols_departs",
-    "lapapeterie_mtr:ecran_vols_arrivees",
-    "lapapeterie_mtr:ecran_porte"
+    "lapapeterie_mtr:quai_marquage",
+    "lapapeterie_mtr:garde_corps",
+    "lapapeterie_mtr:barriere_quai",
+    "lapapeterie_mtr:distributeur",
+    "lapapeterie_mtr:pilier",
+    "lapapeterie_mtr:abri_quai",
+    "lapapeterie_mtr:comptoir_enregistrement",
+    "lapapeterie_mtr:sieges_attente",
+    "lapapeterie_mtr:potelet",
+    "lapapeterie_mtr:tapis_bagages",
+    "lapapeterie_mtr:panneau_porte",
+    "lapapeterie_mtr:carrelage_aeroport"
   ]
 }

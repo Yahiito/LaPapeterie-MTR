@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "lapapeterie_mtr:block/panneau_sortie",
     "p": "lapapeterie_mtr:block/panneau_sortie",
@@ -9,7 +10,7 @@
     {
       "from": [
         7.5,
-        12,
+        14,
         7.5
       ],
       "to": [
@@ -19,54 +20,126 @@
       ],
       "faces": {
         "north": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
         },
         "south": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
         },
         "east": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
         },
         "west": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
         },
         "up": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
         },
         "down": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ]
         }
       }
     },
     {
       "from": [
         1,
-        4,
+        2,
         7
       ],
       "to": [
         15,
-        12,
+        14,
         9
       ],
       "faces": {
         "north": {
-          "texture": "#p"
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#p"
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ]
         },
         "west": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ]
         },
         "up": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
         },
         "down": {
-          "texture": "#m"
+          "texture": "#m",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
         }
       }
     }

@@ -39,6 +39,18 @@ public final class StationContent {
     public static final RegistryObject<BlockEntityType<DetectorBlockEntity>> DETECTOR_BE = BLOCK_ENTITIES.register("detecteur_train",
             () -> BlockEntityType.Builder.of(DetectorBlockEntity::new, DETECTEUR_TRAIN.get()).build(null));
 
+    // ---- blocs de decor : inscriptions modifiables, horloge, sieges
+    public static final RegistryObject<BlockEntityType<fr.lapapeterie.mtr.deco.LabelBlockEntity>> LABEL_BE = BLOCK_ENTITIES.register("inscription",
+            () -> BlockEntityType.Builder.of(fr.lapapeterie.mtr.deco.LabelBlockEntity::new, ModBlocks.PANNEAU_QUAI.get(),
+                    ModBlocks.PANNEAU_SORTIE.get(), ModBlocks.PANNEAU_PORTE.get(), ModBlocks.COMPTOIR_ENREGISTREMENT.get()).build(null));
+    public static final RegistryObject<BlockEntityType<fr.lapapeterie.mtr.deco.ClockBlock.Holder>> CLOCK_BE = BLOCK_ENTITIES.register("horloge",
+            () -> BlockEntityType.Builder.of(fr.lapapeterie.mtr.deco.ClockBlock.Holder::new, ModBlocks.HORLOGE_QUAI.get()).build(null));
+    public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, LaPapeterieMTR.MOD_ID);
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<fr.lapapeterie.mtr.deco.SeatEntity>> SEAT = ENTITIES.register("siege",
+            () -> net.minecraft.world.entity.EntityType.Builder.<fr.lapapeterie.mtr.deco.SeatEntity>of(fr.lapapeterie.mtr.deco.SeatEntity::new,
+                    net.minecraft.world.entity.MobCategory.MISC).sized(0.01f, 0.01f).noSummon().clientTrackingRange(8).build("siege"));
+
     public static void init() {
     }
 

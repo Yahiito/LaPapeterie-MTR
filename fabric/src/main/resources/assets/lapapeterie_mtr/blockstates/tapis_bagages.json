@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lapapeterie_mtr:block/tapis_bagages"
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "lapapeterie_mtr:block/tapis_bagages_bord"
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "lapapeterie_mtr:block/tapis_bagages_bord",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "lapapeterie_mtr:block/tapis_bagages_bord",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "lapapeterie_mtr:block/tapis_bagages_bord",
+        "y": 270
+      }
+    }
+  ]
+}

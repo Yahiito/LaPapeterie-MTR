@@ -55,9 +55,9 @@ public class FastRailConnector extends ItemRailModifier {
     public void addTooltips(ItemStack stack, @Nullable World world, List tooltip, TooltipContext options) {
         int before = tooltip.size();
         super.addTooltips(stack, world, tooltip, options);
-        // La premiere ligne ajoutee par MTR est la vitesse du rail diamant : on la remplace.
+        // La premiere ligne ajoutee par MTR est la vitesse ecrite : on la retire (pas d'affichage de la vitesse).
         if (tooltip.size() > before) {
-            tooltip.set(before, TextHelper.translatable("tooltip.mtr.rail_speed_limit", speed).formatted(TextFormatting.GRAY));
+            tooltip.remove(before);
         }
     }
 }

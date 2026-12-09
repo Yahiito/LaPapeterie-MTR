@@ -56,6 +56,7 @@ public final class LaPapeterieMTR {
         fr.lapapeterie.mtr.station.StationNetwork.register();
         ModBlocks.BLOCKS.register(modBus);
         fr.lapapeterie.mtr.station.StationContent.BLOCK_ENTITIES.register(modBus);
+        fr.lapapeterie.mtr.station.StationContent.ENTITIES.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
     }

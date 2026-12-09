@@ -13,7 +13,8 @@
   ],
   "client": [
     "RailModifierScreenMixin",
-    "TicketMachineScreenMixin"
+    "TicketMachineScreenMixin",
+    "VehicleExtensionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

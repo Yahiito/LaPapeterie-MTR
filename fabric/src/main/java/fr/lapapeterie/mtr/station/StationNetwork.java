@@ -20,7 +20,13 @@ public final class StationNetwork {
     public static final ResourceLocation TRIGGER = new ResourceLocation(LaPapeterieMTR.MOD_ID, "trigger");
     public static final ResourceLocation ANNOUNCE = new ResourceLocation(LaPapeterieMTR.MOD_ID, "announce");
 
+    public static final ResourceLocation LABEL = new ResourceLocation(LaPapeterieMTR.MOD_ID, "label");
+
     public static void register() {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(LABEL, (server, p, h, buf, rs) -> {
+            fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit m = fr.lapapeterie.mtr.deco.LabelBlockEntity.Edit.decode(buf);
+            server.execute(() -> m.handle(p));
+        });
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(CONFIG, (server, p, h, buf, rs) -> {
             Config m = Config.decode(buf);
             server.execute(() -> m.handle(p));

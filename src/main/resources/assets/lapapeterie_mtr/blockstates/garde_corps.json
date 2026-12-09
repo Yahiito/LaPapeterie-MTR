@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lapapeterie_mtr:block/garde_corps"
+    },
+    "facing=east": {
+      "model": "lapapeterie_mtr:block/garde_corps",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lapapeterie_mtr:block/garde_corps",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lapapeterie_mtr:block/garde_corps",
+      "y": 270
+    }
+  }
+}

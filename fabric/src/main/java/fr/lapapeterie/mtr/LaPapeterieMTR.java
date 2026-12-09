@@ -51,6 +51,7 @@ public final class LaPapeterieMTR implements net.fabricmc.api.ModInitializer {
         fr.lapapeterie.mtr.station.StationNetwork.register();
         ModBlocks.BLOCKS.register();
         fr.lapapeterie.mtr.station.StationContent.BLOCK_ENTITIES.register();
+        fr.lapapeterie.mtr.station.StationContent.ENTITIES.register();
         ITEMS.register();
         TABS.register();
     }

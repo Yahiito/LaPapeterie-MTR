@@ -33,5 +33,17 @@
   "block.lapapeterie_mtr.haut_parleur": "Station loudspeaker",
   "block.lapapeterie_mtr.ecran_vols_departs": "Flight departures board",
   "block.lapapeterie_mtr.ecran_vols_arrivees": "Flight arrivals board",
-  "block.lapapeterie_mtr.ecran_porte": "Boarding gate screen"
+  "block.lapapeterie_mtr.ecran_porte": "Boarding gate screen",
+  "block.lapapeterie_mtr.quai_marquage": "Platform with Yellow Line",
+  "block.lapapeterie_mtr.garde_corps": "Railing",
+  "block.lapapeterie_mtr.barriere_quai": "Platform Barrier",
+  "block.lapapeterie_mtr.distributeur": "Ticket Machine",
+  "block.lapapeterie_mtr.pilier": "Pillar",
+  "block.lapapeterie_mtr.abri_quai": "Platform Shelter",
+  "block.lapapeterie_mtr.comptoir_enregistrement": "Check-in Desk",
+  "block.lapapeterie_mtr.sieges_attente": "Waiting Seats",
+  "block.lapapeterie_mtr.potelet": "Belt Stanchion",
+  "block.lapapeterie_mtr.tapis_bagages": "Baggage Conveyor",
+  "block.lapapeterie_mtr.panneau_porte": "Boarding Gate Sign",
+  "block.lapapeterie_mtr.carrelage_aeroport": "Airport Floor Tiles"
 }
