@@ -398,9 +398,22 @@ function connector(speed, oneWay) {
   };
 }
 
+// calque « noeud selectionne » (premier clic fait) : anneau lumineux sur le noeud de depart + halo de voie
+function connectorSelected() {
+  return (x, y, R) => {
+    const d = Math.hypot(x - 13.4, y - 13.4);
+    if (d > 1.55 && d < 2.45) return [120, 255, 150, 255, 0.3];
+    if (d < 0.95) return [230, 255, 235, 255, 0.5];
+    const a = (x - y) / Math.SQRT2, t = (x + y) / Math.SQRT2;
+    if (t > 9 && t < 21.5 && Math.abs(Math.abs(a) - 3.15) < 0.32) return [90, 235, 130, 220, 0];
+    return [0, 0, 0, 0];
+  };
+}
+
 // ---------------------------------------------------------------- ecriture
 const jobs = Object.entries(BLOCKS).map(([n, fn]) => ['block', n, fn]);
 for (const s of Object.keys(SPEED)) for (const ow of [false, true]) jobs.push(['item', `rail_connector_${s}${ow ? '_one_way' : ''}`, connector(+s, ow)]);
+jobs.push(['item', 'rail_connector_selected', connectorSelected()]);
 const only = process.argv[2];
 for (const [lvl, R] of Object.entries(LEVELS)) {
   const base = lvl ? path.join(RES, 'lapapeterie_quality', lvl, 'assets/lapapeterie_mtr/textures') : path.join(RES, 'assets/lapapeterie_mtr/textures');
