@@ -1,13 +1,11 @@
-// Textures des blocs et objets, dessinees de zero a chaque resolution (pas de reduction d'une image).
-// Chaque texture est une fonction (u, v) -> couleur + relief ; le detail (bruit, gravures, texte) depend de la
-// resolution cible : rien n'est lisse, les niveaux bas sont simplement dessines avec moins de detail.
+// Textures des blocs et objets : dessinees en 512 (icones 128), puis reduites par moyenne de zone pour chaque niveau.
 // node tools/gen_quality.js
 const fs = require('fs');
 const path = require('path');
 const { writePng } = require('./png');
 
 const RES = path.join(__dirname, '../src/main/resources');
-const LEVELS = { realistic: 512, ultra: 512, very_high: 256, high: 128, '': 64, low: 32, very_low: 32 };
+const LEVELS = { realistic: 512, very_high: 256, high: 128, '': 64, low: 32, very_low: 32 };
 
 // ---------------------------------------------------------------- outils
 const clamp = (v, a = 0, b = 255) => Math.max(a, Math.min(b, v));
@@ -53,6 +51,12 @@ const FONT = {
   P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'], R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
   S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'], T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
   U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'], V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'], D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'], K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
+  W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'], X: ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
+  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'], J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
+  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'], 9: ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
+  Q: ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
   Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'], ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
   0: ['01110', '10011', '10101', '10101', '10101', '11001', '01110'], 1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
   2: ['01110', '10001', '00001', '00110', '01000', '10000', '11111'], 3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
@@ -63,8 +67,22 @@ const FONT = {
 function text(x, y, str, cx, y0, h) {
   const px = h / 7, cw = 6 * px, w = str.length * cw - px; const x0 = cx - w / 2;
   if (y < y0 || y >= y0 + h || x < x0 || x >= x0 + w) return false;
-  const ci = Math.floor((x - x0) / cw), gx = Math.floor((x - x0 - ci * cw) / px), gy = Math.floor((y - y0) / px);
-  const g = FONT[str[ci]]; return !!(g && gx < 5 && g[gy] && g[gy][gx] === '1');
+  // lettres vectorielles : traits arrondis reliant les points allumes de la grille 5x7 (pas d'escaliers en 512)
+  const ci = Math.floor((x - x0) / cw), g = FONT[str[ci]]; if (!g) return false;
+  const lx = (x - x0 - ci * cw) / px - 0.5, ly = (y - y0) / px - 0.5, rad = 0.5;
+  const on = (i, j) => j >= 0 && j < 7 && i >= 0 && i < 5 && g[j][i] === '1';
+  const gi = Math.round(lx), gj = Math.round(ly);
+  for (let j = gj - 1; j <= gj + 1; j++) for (let i = gi - 1; i <= gi + 1; i++) {
+    if (!on(i, j)) continue;
+    if (Math.hypot(lx - i, ly - j) < rad) return true;
+    for (const [di, dj] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) {
+      if (!on(i + di, j + dj)) continue;
+      if (di && dj && (on(i + di, j) || on(i, j + dj))) continue; // diagonale seulement si pas d'angle droit
+      const t = sat(((lx - i) * di + (ly - j) * dj) / (di * di + dj * dj));
+      if (Math.hypot(lx - i - di * t, ly - j - dj * t) < rad) return true;
+    }
+  }
+  return false;
 }
 
 // ---------------------------------------------------------------- rendu
@@ -279,18 +297,49 @@ const BLOCKS = {
   },
   distributeur_face: (x, y, R) => {
     const body = coated(x, y, R, [32, 62, 118]); const h = bevel(x, y, 0, 0, 16, 16, 0.6) * 0.5;
-    if (y < 2.6) { if (text(x, y, 'BILLETS', 8, 0.6, 1.5)) return [250, 250, 250, 255, 0.05]; return [235, 235, 232, 255, 0.2].map((k, i) => i === 0 ? 210 : i === 1 ? 30 : i === 2 ? 40 : k); }
-    const sc = rbox(x, y, 2.5, 3.5, 13.5, 9.5, 0.5);
-    if (sc < 0) { // ecran tactile
-      if (box(x, y, 3.2, 4.2, 12.8, 5.2)) return [240, 240, 255, 255, 0];
-      if (box(x, y, 3.6, 6, 7.6, 7.4) || box(x, y, 8.4, 6, 12.4, 7.4) || box(x, y, 3.6, 7.9, 7.6, 9.0) || box(x, y, 8.4, 7.9, 12.4, 9.0)) return [70, 150, 230, 255, 0];
-      return [20, 60 + (y - 3.5) * 6, 120 + (y - 3.5) * 8, 255, 0];
+    // bandeau rouge eclaire avec inscription
+    if (y < 2.6) {
+      if (y > 2.35) return [150, 20, 28, 255, -0.2];
+      if (text(x, y, 'BILLETS', 8, 0.55, 1.5)) return [255, 255, 255, 255, 0.05];
+      const glow = 1 - Math.abs(y - 1.3) / 1.3 * 0.25; return [215 * glow, 32 * glow, 42 * glow, 255, 0.2];
     }
-    if (sc < 0.5) return [24, 24, 28, 255, 0.4];
-    if (box(x, y, 3, 10.3, 8.4, 13.3)) { const kx = Math.floor((x - 3) / 1.8), ky = Math.floor((y - 10.3) / 1); const lx = (x - 3) - kx * 1.8, ly = (y - 10.3) - ky; return lx > 0.2 && ly > 0.15 ? [200, 202, 206, 255, 0.4] : [40, 40, 44, 255, -0.2]; }
-    if (box(x, y, 9.5, 10.6, 13, 11.4)) return box(x, y, 9.8, 10.85, 12.7, 11.15) ? [10, 10, 10, 255, -0.6] : [170, 172, 176, 255, 0.3];
-    if (box(x, y, 9.5, 12, 13, 13.2)) return box(x, y, 10.8, 12.3, 11.7, 12.9) ? [10, 10, 10, 255, -0.6] : [60, 200, 90, 255, 0.2];
-    if (rbox(x, y, 4, 14, 12, 15.6, 0.3) < 0) return [12, 12, 14, 255, -0.8];
+    const sw = screw(x, y, 0.8, 3.3, 0.28) || screw(x, y, 15.2, 3.3, 0.28) || screw(x, y, 0.8, 15.2, 0.28) || screw(x, y, 15.2, 15.2, 0.28); if (sw) return sw;
+    const sc = rbox(x, y, 2.5, 3.5, 13.5, 9.5, 0.5);
+    if (sc < 0) { // ecran tactile vitre
+      const refl = smooth(0.3, 0, Math.abs((x - 2.5) - (9.5 - y) * 0.6 - 3)) * 0.18;
+      const L = c => [...c.map(k => k + (255 - k) * refl), 255, 0];
+      if (y < 4.6) { if (text(x, y, 'ACHAT DE BILLETS', 8, 3.95, 0.5)) return L([255, 255, 255]); return L([24, 92, 170]); }
+      const tiles = [[3.4, 5.1, 7.7, 6.9, 'TER'], [8.3, 5.1, 12.6, 6.9, 'TGV'], [3.4, 7.3, 7.7, 9.0, 'METRO'], [8.3, 7.3, 12.6, 9.0, 'AVION']];
+      for (const [x0, y0, x1, y1, t] of tiles) {
+        const d = rbox(x, y, x0, y0, x1, y1, 0.25);
+        if (d < 0) { if (text(x, y, t, (x0 + x1) / 2, (y0 + y1) / 2 - 0.3, 0.6)) return L([255, 255, 255]); return L([60 + (y1 - y) * 14, 140 + (y1 - y) * 10, 225]); }
+        if (d < 0.08) return L([150, 200, 250]);
+      }
+      return L([14, 40 + (y - 3.5) * 5, 84 + (y - 3.5) * 7]);
+    }
+    if (sc < 0.12) return [90, 92, 98, 255, 0.6];
+    if (sc < 0.5) return [22, 22, 26, 255, 0.4];
+    // clavier : touches biseautees avec chiffres
+    if (box(x, y, 2.9, 10.2, 8.5, 13.5)) {
+      const kx = Math.floor((x - 2.9) / 1.86), ky = Math.floor((y - 10.2) / 1.1), lx = (x - 2.9) - kx * 1.86, ly = (y - 10.2) - ky * 1.1;
+      if (lx < 0.15 || ly < 0.12 || kx > 2 || ky > 2) return [30, 30, 34, 255, -0.3];
+      const digit = String(ky * 3 + kx + 1);
+      if (text(x, y, digit, 2.9 + kx * 1.86 + 1.0, 10.2 + ky * 1.1 + 0.32, 0.5)) return [40, 40, 46, 255, 0.3];
+      const top = Math.min(lx - 0.15, 1.86 - lx, ly - 0.12, 1.1 - ly);
+      return [205 + top * 30, 207 + top * 30, 212 + top * 30, 255, 0.3 + smooth(0, 0.18, top) * 0.3];
+    }
+    // lecteur de carte avec voyant
+    if (box(x, y, 9.4, 10.3, 13.1, 11.7)) {
+      if (box(x, y, 9.8, 10.85, 12.7, 11.15)) return [6, 6, 8, 255, -0.7];
+      if (Math.hypot(x - 12.75, y - 11.4) < 0.15) return [80, 255, 120, 255, 0.2];
+      return [168, 170, 176, 255, 0.35 - (y - 10.3) * 0.05];
+    }
+    if (rbox(x, y, 9.4, 12, 13.1, 13.4, 0.2) < 0) { if (box(x, y, 10.6, 12.3, 11.9, 13.0)) return [8, 8, 10, 255, -0.6]; if (text(x, y, 'CB', 12.5, 12.4, 0.5)) return [255, 255, 255, 255, 0]; return [50, 190, 90, 255, 0.25]; }
+    // trappe de sortie des billets + grille haut-parleur
+    const tr = rbox(x, y, 4, 14, 12, 15.6, 0.3);
+    if (tr < 0) return [10 + (y - 14) * 6, 10 + (y - 14) * 6, 12 + (y - 14) * 6, 255, -0.8];
+    if (tr < 0.15) return [120, 122, 128, 255, 0.5];
+    if (box(x, y, 13.6, 10.3, 15.2, 13.4) && Math.hypot((x - 13.6) % 0.4 - 0.2, (y - 10.3) % 0.4 - 0.2) < 0.1) return [12, 14, 20, 255, -0.4];
     return [...body.slice(0, 3), 255, h];
   },
   distributeur_side: (x, y, R) => {
@@ -320,11 +369,28 @@ const BLOCKS = {
     return [118 + refl + fbm(R, u, v, 8, 80) * 10, 150 + refl, 160 + refl, 255, 0];
   },
   comptoir_face: (x, y, R) => {
-    const c = coated(x, y, R, [234, 234, 230]); const h = bevel(x, y, 0, 0, 16, 16, 0.4) * 0.3;
-    if (y > 9 && y < 10.6) return [24, 52, 120, 255, 0.1];
-    if (rbox(x, y, 10, 2, 14.5, 7, 0.4) < 0) { return [24, 24, 28, 255, 0.2]; }
-    if (y > 14.6) return [60, 62, 66, 255, -0.2];
-    return [...c.slice(0, 3), 255, h];
+    const u = x / 16, v = y / 16;
+    // plinthe inox brossee
+    if (y > 14.6) { if (y < 14.75) return [30, 30, 34, 255, -0.3]; return [...brushed(x, y, R, [120, 124, 130]).slice(0, 3), 255, 0.2]; }
+    // bandeau bleu avec filet blanc et logo
+    if (y > 9 && y < 10.6) {
+      if (Math.abs(y - 10.4) < 0.05) return [240, 240, 240, 255, 0];
+      if (text(x, y, 'ENREGISTREMENT', 6, 9.35, 0.75)) return [255, 255, 255, 255, 0];
+      return [24 + v * 10, 52, 120 + fbm(R, u, v, 8, 401) * 8, 255, 0.1];
+    }
+    // afficheur : cadre, vitre sombre (le numero est dessine en jeu)
+    const d = rbox(x, y, 10, 2, 14.5, 7, 0.4);
+    if (d < 0) { const refl = smooth(0.25, 0, Math.abs((x - 10) - (7 - y) * 0.7 - 1.2)) * 0.12; return [20 + refl * 200, 20 + refl * 200, 26 + refl * 200, 255, 0.1]; }
+    if (d < 0.25) return [70, 72, 78, 255, 0.5];
+    // fente imprimante etiquettes bagages
+    if (box(x, y, 2, 6.2, 6.5, 6.6)) return [8, 8, 10, 255, -0.7];
+    if (box(x, y, 1.8, 5.6, 6.7, 7.2)) return [160, 162, 168, 255, 0.35];
+    if (text(x, y, 'ETIQUETTE', 4.25, 4.6, 0.6)) return [90, 92, 98, 255, 0];
+    // panneaux stratifies blancs avec joints verticaux
+    const seam = Math.min(x % 5.33, 5.33 - (x % 5.33));
+    if (seam < 0.05) return [150, 150, 148, 255, -0.4];
+    const c = coated(x, y, R, [236, 236, 232]); const h = bevel(x, y, 0, 0, 16, 16, 0.4) * 0.3 + smooth(0, 0.25, seam) * 0.15;
+    return [...c.slice(0, 3).map(k => k - v * 10), 255, h];
   },
   comptoir_top: (x, y, R) => {
     const u = x / 16, v = y / 16; const [d, val] = cells(u, v, Math.min(R / 2.2, 140), 90);
@@ -410,18 +476,47 @@ function connectorSelected() {
   };
 }
 
+// Detail commun aux blocs (dessines en 512) : salissure vers le bas, usure, micro-rayures et grain.
+function weathered(fn, seed) {
+  return (x, y, R) => {
+    const c = fn(x, y, R); const a = c[3] === undefined ? 255 : c[3]; if (!a) return c;
+    const u = x / 16, v = y / 16;
+    const grime = 0.6 * smooth(0.05, 0.45, fbm(R, u, v, 3, 300 + seed, 32) + v * 0.35 - 0.2) * 0.16;
+    const grain = fbm(R, u, v, 96, 310 + seed) * 4;
+    const sc = (Math.abs(((u * 5 + v * 11 + vnoise(u * 3, v * 3, 320 + seed)) * 23) % 1 - 0.5) < 0.006 && hash(Math.floor(u * 17), Math.floor(v * 17), 330 + seed) > 0.8) ? 14 : 0;
+    const dust = cells(u, v, 140, 340 + seed)[0] < 0.07 ? -18 : 0;
+    const out = c.slice(0, 3).map(k => k * (1 - grime) + grain + sc + dust);
+    return [...out, a, c[4] || 0];
+  };
+}
+// Reduction par moyenne de zone (alpha premultiplie) : chaque niveau vient du dessin le plus grand.
+function downscale(img, R) {
+  if (img.w === R) return img; const f = img.w / R, px = Buffer.alloc(R * R * 4);
+  for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) {
+    let r = 0, g = 0, b = 0, a = 0;
+    for (let y = j * f; y < (j + 1) * f; y++) for (let x = i * f; x < (i + 1) * f; x++) {
+      const o = (y * img.w + x) * 4, al = img.px[o + 3]; r += img.px[o] * al; g += img.px[o + 1] * al; b += img.px[o + 2] * al; a += al;
+    }
+    const o = (j * R + i) * 4, k = a ? 1 / a : 0;
+    px[o] = Math.round(r * k); px[o + 1] = Math.round(g * k); px[o + 2] = Math.round(b * k); px[o + 3] = Math.round(a / (f * f));
+  }
+  return { w: R, h: R, px };
+}
+
 // ---------------------------------------------------------------- ecriture
-const jobs = Object.entries(BLOCKS).map(([n, fn]) => ['block', n, fn]);
+const jobs = Object.entries(BLOCKS).map(([n, fn], i) => ['block', n, weathered(fn, i)]);
 for (const s of Object.keys(SPEED)) for (const ow of [false, true]) jobs.push(['item', `rail_connector_${s}${ow ? '_one_way' : ''}`, connector(+s, ow)]);
 jobs.push(['item', 'rail_connector_selected', connectorSelected()]);
 const only = process.argv[2];
-for (const [lvl, R] of Object.entries(LEVELS)) {
-  const base = lvl ? path.join(RES, 'lapapeterie_quality', lvl, 'assets/lapapeterie_mtr/textures') : path.join(RES, 'assets/lapapeterie_mtr/textures');
-  for (const [kind, name, fn] of jobs) {
-    if (only && name !== only) continue;
+for (const [kind, name, fn] of jobs) {
+  if (only && name !== only) continue;
+  const top = kind === 'item' ? 128 : 512;                       // icones d'items plafonnees a 128 px
+  const big = render(top, fn);
+  for (const [lvl, R] of Object.entries(LEVELS)) {
+    const base = lvl ? path.join(RES, 'lapapeterie_quality', lvl, 'assets/lapapeterie_mtr/textures') : path.join(RES, 'assets/lapapeterie_mtr/textures');
     fs.mkdirSync(path.join(base, kind), { recursive: true });
-    writePng(path.join(base, kind, name + '.png'), render(R, fn));
+    writePng(path.join(base, kind, name + '.png'), downscale(big, Math.min(R, top)));
   }
-  console.log(lvl || 'medium', R, 'px');
 }
+console.log('textures ok');
 module.exports = { BLOCKS };
